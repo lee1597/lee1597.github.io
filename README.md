@@ -1,6 +1,6 @@
 # lee1597.github.io
 
-Official author site of **Jay Lee (이영재)** — logistics scholar and novelist.
+Official author site of **Jay Lee** — logistics scholar and novelist.
 Live at **https://lee1597.github.io/**
 
 A single-page, bilingual (KO / EN) site, served by GitHub Pages from `main`.
