@@ -156,8 +156,8 @@ ul{margin:0;padding:0;list-style:none}
   border:1px solid rgba(197,155,73,.5);
   border-radius:2px;
 }
-.hero-art figure{margin:0;position:relative;filter:drop-shadow(0 26px 40px rgba(15,23,42,.22))}
-.hero-art img{width:100%;height:auto;border-radius:1px}
+.hero-art figure{margin:0;position:relative}
+.hero-art img{width:100%;height:auto;border-radius:1px;box-shadow:0 26px 48px rgba(15,23,42,.26),0 4px 10px rgba(15,23,42,.12)}
 .cover-front{width:min(56%,272px);z-index:2;transform:rotate(-1.4deg)}
 .cover-back{
   width:min(44%,212px);z-index:1;position:absolute;
