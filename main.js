@@ -5,12 +5,12 @@
 
   var root = document.documentElement;
   var TITLES = {
-    ko: 'Jay Lee — 물류학 박사, 소설가',
-    en: 'Jay Lee — Logistics Scholar & Novelist'
+    ko: 'Jay Lee — 작가, 소설가',
+    en: 'Jay Lee — Author & Novelist'
   };
   var DESCS = {
     ko: 'Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 웹소설과 영상 채널을 한곳에 모았습니다.',
-    en: 'The official site of Jay Lee — logistics scholar and novelist. Books, essays and serials: The Thirty-Six Stratagems, 2 Millimeters of the Abyss, The Path of Desire.'
+    en: 'The official site of Jay Lee — author and novelist. Books, essays and serials: The Thirty-Six Stratagems, 2 Millimeters of the Abyss, The Path of Desire.'
   };
 
   function applyLang(lang, remember) {
