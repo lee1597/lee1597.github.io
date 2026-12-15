@@ -232,6 +232,10 @@ ul{margin:0;padding:0;list-style:none}
 .link-pill:hover .arrow{transform:translateX(3px)}
 .link-pill--quiet{color:var(--mute);border-style:dashed;cursor:default}
 .link-pill--quiet:hover{border-color:var(--hair);background:transparent;color:var(--mute)}
+.link-pill--video{border-color:rgba(197,155,73,.55);color:#8a6a24}
+.link-pill--video:hover{border-color:#c59b49;background:#c59b49;color:#0f172a}
+.link-pill--video .play{font-size:8px;line-height:1;transform:none}
+.link-pill--video:hover .play{transform:none}
 
 /* ============================================================
    Dark band
