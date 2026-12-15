@@ -111,9 +111,10 @@ ul{margin:0;padding:0;list-style:none}
 }
 .hero-inner{
   position:relative;display:grid;grid-template-columns:1.03fr .97fr;
-  gap:clamp(28px,5vw,64px);align-items:center
+  gap:clamp(24px,4vw,52px);align-items:center
 }
 .hero-copy,.hero-art{min-width:0}
+.hero-copy{padding-right:clamp(0px,1.5vw,20px)}
 
 .eyebrow{
   display:flex;align-items:center;gap:14px;
@@ -150,21 +151,21 @@ ul{margin:0;padding:0;list-style:none}
 .btn:hover .arrow{transform:translateX(3px)}
 
 /* cover stack */
-.hero-art{position:relative;display:flex;justify-content:center;align-items:center;min-height:clamp(320px,42vw,520px)}
+.hero-art{position:relative;display:flex;justify-content:center;align-items:center;gap:0;min-height:clamp(320px,40vw,480px)}
 .hero-art__frame{
-  position:absolute;inset:6% -2% 12% 16%;
+  position:absolute;inset:9% 2% 12% 8%;
   border:1px solid rgba(197,155,73,.5);
   border-radius:2px;
 }
 .hero-art figure{margin:0;position:relative}
-.hero-art img{width:100%;height:auto;border-radius:1px;box-shadow:0 26px 48px rgba(15,23,42,.26),0 4px 10px rgba(15,23,42,.12)}
-.cover-front{width:min(56%,272px);z-index:2;transform:rotate(-1.4deg)}
+.hero-art img{width:100%;height:auto;border-radius:1px;box-shadow:0 24px 44px rgba(15,23,42,.24),0 4px 10px rgba(15,23,42,.1)}
+.cover-front{width:min(57%,256px);z-index:2;transform:rotate(-1.5deg)}
 .cover-back{
-  width:min(44%,212px);z-index:1;position:absolute;
-  transform:translate(-58%,-9%) rotate(-7deg);opacity:.98
+  width:min(46%,205px);z-index:1;
+  transform:rotate(-6.5deg);margin-right:-10%;margin-top:7%
 }
 .hero-art__caption{
-  position:absolute;bottom:-6px;right:2px;font-size:10.5px;letter-spacing:.18em;
+  position:absolute;bottom:-4px;right:0;left:0;text-align:right;font-size:10.5px;letter-spacing:.18em;
   text-transform:uppercase;color:var(--mute)
 }
 
@@ -355,7 +356,8 @@ a.row:hover .row__go{color:var(--ink);transform:translateX(3px)}
    ============================================================ */
 @media (max-width:980px){
   .hero-inner{grid-template-columns:1fr;gap:clamp(34px,7vw,54px)}
-  .hero-art{order:2;min-height:0;justify-content:flex-start;padding-left:8%}
+  .hero-art{order:2;min-height:0;justify-content:flex-start;padding-left:6%}
+  .cover-back{margin-top:5%}
   .cover-front{width:min(50%,230px)}
   .cover-back{width:min(40%,184px)}
   .hero-art__frame{inset:4% 12% 10% 22%}
