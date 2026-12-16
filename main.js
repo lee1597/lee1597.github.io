@@ -4,13 +4,15 @@
   'use strict';
 
   var root = document.documentElement;
+  // Pages may carry their own per-language title/description in <html data-title-ko="…">.
+  // index.html has none and falls back to the site defaults below.
   var TITLES = {
-    ko: 'Jay Lee — 작가, 소설가',
-    en: 'Jay Lee — Author & Novelist'
+    ko: root.getAttribute('data-title-ko') || 'Jay Lee — 작가, 소설가',
+    en: root.getAttribute('data-title-en') || 'Jay Lee — Author & Novelist'
   };
   var DESCS = {
-    ko: 'Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 웹소설과 영상 채널을 한곳에 모았습니다.',
-    en: 'The official site of Jay Lee — author and novelist. Books, essays and serials: The Thirty-Six Stratagems, 2 Millimeters of the Abyss, The Path of Desire.'
+    ko: root.getAttribute('data-desc-ko') || 'Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 웹소설과 영상 채널을 한곳에 모았습니다.',
+    en: root.getAttribute('data-desc-en') || 'The official site of Jay Lee — author and novelist. Books, essays and serials: The Thirty-Six Stratagems, 2 Millimeters of the Abyss, The Path of Desire.'
   };
 
   function applyLang(lang, remember) {
