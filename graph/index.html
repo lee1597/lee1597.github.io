@@ -1,0 +1,1210 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Jay Lee Universe — 3D 작품 지도</title>
+<meta name="description" content="Jay Lee의 책 네 권과 연재 다섯 편, 영상·홍보 채널 다섯 곳을 3D 지도로. 노드를 누르면 작품 소개와 함께 아마존·네이버웹소설·티스토리·유튜브로 바로 가는 링크가 열립니다.">
+<meta name="author" content="Jay Lee">
+<link rel="canonical" href="https://lee1597.github.io/graph/">
+<meta name="theme-color" content="#0a0b10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jay Lee">
+<meta property="og:title" content="Jay Lee Universe — 3D 작품 지도">
+<meta property="og:description" content="책·연재·채널을 3D 지도로. 노드를 눌러 작품을 읽고, 판매 페이지와 연재처로 바로 이동하세요.">
+<meta property="og:url" content="https://lee1597.github.io/graph/">
+<meta property="og:image" content="https://lee1597.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jay Lee Universe — 3D map of works &amp; channels">
+<meta name="twitter:description" content="Books, serials and channels as a 3D map. Tap a node to read and jump straight to the store or the serial.">
+<meta name="twitter:image" content="https://lee1597.github.io/og.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;height:100%;overflow:hidden}
+  body{
+    background:
+      radial-gradient(120% 78% at 50% -12%, rgba(56,74,146,.40), transparent 62%),
+      radial-gradient(85% 65% at 88% 112%, rgba(122,58,164,.20), transparent 66%),
+      radial-gradient(70% 55% at 6% 92%, rgba(18,96,128,.16), transparent 70%),
+      #0a0b10;
+    color:#e8edf9;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,system-ui,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overscroll-behavior:none;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.55;
+    background-image:radial-gradient(rgba(146,174,255,.10) 1px, transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(circle at 50% 44%, #000 0%, transparent 74%);
+    mask-image:radial-gradient(circle at 50% 44%, #000 0%, transparent 74%);
+  }
+  #stage{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
+
+  /* ───────── HUD ───────── */
+  .hud{
+    position:fixed;inset:0 0 auto 0;z-index:5;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 6px;
+    display:flex;flex-direction:column;gap:9px;pointer-events:none;
+  }
+  .hud::before{
+    content:'';position:absolute;left:0;right:0;top:0;height:calc(100% + 26px);z-index:-1;
+    background:linear-gradient(180deg, rgba(8,10,16,.97) 0%, rgba(8,10,16,.88) 58%, rgba(8,10,16,0) 100%);
+    pointer-events:none;
+  }
+  .hud > *{pointer-events:auto}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand .mark{
+    width:26px;height:26px;flex:0 0 auto;border-radius:9px;position:relative;
+    background:radial-gradient(circle at 34% 30%, #fff6d8, #ffd479 45%, #a8741f 100%);
+    box-shadow:0 0 16px rgba(255,212,121,.5), inset 0 0 7px rgba(255,255,255,.55);
+  }
+  .brand .mark::after{
+    content:'';position:absolute;inset:-4px;border-radius:12px;
+    border:1px solid rgba(255,212,121,.35);
+  }
+  .brand h1{
+    margin:0;font-size:14.5px;font-weight:700;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand p{
+    margin:1px 0 0;font-size:11px;color:#7f8aa6;letter-spacing:.02em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .brand p b{color:#b9c6e2;font-weight:600}
+
+  .ctrl{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+  .ibtn{
+    width:38px;height:38px;min-width:38px;border-radius:12px;padding:0;
+    display:grid;place-items:center;cursor:pointer;text-decoration:none;
+    background:rgba(22,28,44,.66);color:#c8d4ee;
+    border:1px solid rgba(130,160,225,.22);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    font-size:15px;line-height:1;font-family:inherit;
+    transition:background .18s, color .18s, border-color .18s, transform .12s;
+  }
+  .ibtn:active{transform:scale(.94)}
+  .ibtn[aria-pressed="true"]{
+    color:#0a0b10;background:linear-gradient(180deg,#ffe6a3,#ffca5c);
+    border-color:#ffd479;box-shadow:0 0 14px rgba(255,205,95,.45);
+  }
+  .ibtn.reset{font-size:13px}
+
+  .search{position:relative;display:flex;align-items:center;gap:8px}
+  .search svg{position:absolute;left:12px;width:15px;height:15px;opacity:.5;pointer-events:none}
+  .search input{
+    -webkit-appearance:none;appearance:none;width:100%;
+    background:rgba(16,21,35,.82);border:1px solid rgba(130,160,225,.22);
+    color:#e8edf9;border-radius:13px;
+    padding:10px 38px 10px 34px;font-size:13px;font-family:inherit;
+    outline:none;transition:border-color .18s, box-shadow .18s;
+  }
+  .search input::placeholder{color:#6d7893}
+  .search input::-webkit-search-cancel-button,
+  .search input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+  .search input:focus{border-color:rgba(255,212,121,.5);box-shadow:0 0 0 3px rgba(255,212,121,.10)}
+  .search .clr{
+    position:absolute;right:6px;width:26px;height:26px;border:0;border-radius:9px;
+    background:transparent;color:#8b97b4;font-size:14px;cursor:pointer;display:none;
+  }
+  .search.has .clr{display:block}
+
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:0 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    padding:7px 11px;border-radius:999px;cursor:pointer;
+    background:rgba(16,21,35,.78);border:1px solid rgba(130,160,225,.20);
+    color:#aab6d2;font-size:12px;font-family:inherit;font-weight:500;
+    transition:background .16s,color .16s,border-color .16s;
+  }
+  .chip i{width:6px;height:6px;border-radius:50%;flex:0 0 auto;opacity:.9}
+  .chip b{font-weight:600;font-size:10.5px;opacity:.55}
+  .chip:active{transform:scale(.97)}
+  .chip[aria-pressed="true"]{
+    background:rgba(255,255,255,.10);border-color:rgba(190,210,255,.45);color:#f2f6ff;
+  }
+
+  /* ───────── card ───────── */
+  .card{
+    position:fixed;left:0;right:0;bottom:0;z-index:6;
+    background:linear-gradient(180deg, rgba(23,29,46,.94), rgba(11,14,23,.97));
+    border-top:1px solid rgba(150,175,240,.24);
+    border-radius:22px 22px 0 0;
+    box-shadow:0 -24px 70px rgba(0,0,0,.6);
+    backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+    padding:9px 18px calc(20px + env(safe-area-inset-bottom));
+    max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+    transform:translateY(103%);
+    transition:transform .36s cubic-bezier(.22,.9,.24,1);
+    user-select:text;-webkit-user-select:text;
+  }
+  body.card-open .card{transform:translateY(0)}
+  .grip{width:38px;height:4px;border-radius:2px;background:rgba(180,200,240,.28);margin:0 auto 12px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+  .cat-tag{
+    display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    font-size:11px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);
+  }
+  .cat-tag i{width:6px;height:6px;border-radius:50%}
+  .xbtn{
+    width:32px;height:32px;border-radius:10px;border:1px solid rgba(140,165,230,.2);
+    background:rgba(255,255,255,.05);color:#a9b6d2;font-size:13px;cursor:pointer;font-family:inherit;
+  }
+  .card h2{margin:4px 0 3px;font-size:19px;line-height:1.35;font-weight:700;letter-spacing:-.02em}
+  .status{margin:0 0 14px;font-size:11.5px;color:#8f9ab8;letter-spacing:.01em}
+  .sum p{margin:0 0 9px;font-size:13.5px;line-height:1.72;color:#cbd5ea;word-break:keep-all}
+  .sum p:last-child{margin-bottom:0}
+
+  .metrics{
+    display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:15px 0 16px;
+    background:rgba(140,170,240,.13);border:1px solid rgba(140,170,240,.13);
+    border-radius:14px;overflow:hidden;
+  }
+  .metric{background:rgba(15,19,31,.92);padding:10px 12px}
+  .metric .k{display:block;font-size:10px;color:#7b87a6;letter-spacing:.04em;margin-bottom:3px}
+  .metric .v{display:block;font-size:13px;font-weight:600;color:#eaf0ff;letter-spacing:-.01em;word-break:keep-all}
+
+  .card h3{
+    margin:0 0 9px;font-size:11px;font-weight:600;color:#8592b1;letter-spacing:.06em;
+    display:flex;align-items:center;gap:7px;
+  }
+  .card h3 span{color:#5f6b88;font-weight:500;letter-spacing:0}
+  .neighbors{display:flex;flex-wrap:wrap;gap:7px}
+  .nb{
+    display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-family:inherit;
+    padding:7px 11px;border-radius:11px;font-size:12px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(140,170,240,.16);color:#c3cee6;
+    transition:background .15s,border-color .15s,transform .12s;
+  }
+  .nb:active{transform:scale(.96)}
+  .nb i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+  .nb u{text-decoration:none;font-size:10px;color:#6b7794}
+
+  .golinks{display:flex;flex-wrap:wrap;gap:7px;margin:11px 0 15px}
+  .golink{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-family:inherit;
+    padding:9px 13px;border-radius:11px;font-size:12.5px;font-weight:600;text-decoration:none;
+    background:rgba(255,255,255,.075);border:1px solid rgba(160,190,255,.26);color:#e9f0ff;
+    transition:background .15s,border-color .15s,transform .12s;
+  }
+  .golink:active{transform:scale(.97)}
+  .golink:hover{background:rgba(255,255,255,.12);border-color:rgba(190,210,255,.42)}
+  .golink i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+  .golink b{font-weight:600;color:#9aa7c6;font-size:11.5px}
+
+  .hint{
+    position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;
+    text-align:center;font-size:11px;color:#6c7794;letter-spacing:.02em;
+    pointer-events:none;transition:opacity .7s;
+  }
+  .hint.gone{opacity:0}
+  body.card-open .hint{opacity:0}
+
+  @media (max-width:859px){
+    .chips{
+      -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 30px), transparent);
+      mask-image:linear-gradient(90deg, #000 calc(100% - 30px), transparent);
+    }
+  }
+  @media (max-width:379px){
+    .ibtn{width:34px;height:34px;min-width:34px;border-radius:10px;font-size:14px}
+    .ctrl{gap:5px}
+    .brand h1{font-size:13.5px}
+  }
+  @media (max-height:720px){
+    .card{max-height:47vh}
+  }
+  @media (min-width:860px){
+    .hud{padding:calc(14px + env(safe-area-inset-top)) 20px 6px}
+    .brand h1{font-size:16px}
+    .search{max-width:430px}
+    .chips{max-width:min(720px, calc(100% - 430px))}
+    .card{
+      left:auto;right:20px;top:112px;bottom:20px;width:392px;max-height:none;
+      border-radius:18px;border:1px solid rgba(150,175,240,.22);
+      transform:translateX(calc(100% + 40px));
+      padding:14px 20px 20px;
+      transition:transform .4s cubic-bezier(.22,.9,.24,1), opacity .3s;
+    }
+    body.card-open .card{transform:translateX(0)}
+    .grip{display:none}
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<div class="hud">
+  <div class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div style="min-width:0">
+        <h1>Jay Lee Universe</h1>
+        <p id="subline">작품 18 · 연결 35</p>
+      </div>
+    </div>
+    <div class="ctrl">
+      <a class="ibtn" id="btnHome" href="https://lee1597.github.io/" title="홈페이지로" aria-label="홈페이지로">↗</a>
+      <button class="ibtn" id="btnRotate" aria-pressed="true" aria-label="자동 회전 켜기/끄기" title="자동 회전">⟳</button>
+      <button class="ibtn" id="btnOut" aria-label="축소" title="축소">−</button>
+      <button class="ibtn" id="btnIn" aria-label="확대" title="확대">＋</button>
+      <button class="ibtn reset" id="btnReset" aria-label="처음 보기로" title="처음 보기">⌂</button>
+    </div>
+  </div>
+  <div class="search" id="searchWrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+    <input id="q" type="search" placeholder="작품·채널 검색 — 예: 2mm, 웹소설, Substack" autocomplete="off" enterkeyhint="search" aria-label="작품 검색">
+    <button class="clr" id="btnClear" aria-label="검색 지우기">✕</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="영역 필터"></nav>
+</div>
+
+<section class="card" id="card" aria-hidden="true" aria-live="polite">
+  <div class="grip"></div>
+  <div class="card-head">
+    <span class="cat-tag" id="cardCat"><i></i><span></span></span>
+    <button class="xbtn" id="cardClose" aria-label="카드 닫기">✕</button>
+  </div>
+  <h2 id="cardTitle"></h2>
+  <p class="status" id="cardStatus"></p>
+  <div class="golinks" id="cardGo"></div>
+  <div class="sum" id="cardSum"></div>
+  <div class="metrics" id="cardMetrics"></div>
+  <h3>이어진 곳 <span id="cardLinks"></span></h3>
+  <div class="neighbors" id="cardNeighbors"></div>
+</section>
+
+<div class="hint" id="hint">끌어서 360° 회전 · 두 손가락으로 확대 · 노드를 눌러 작품 보기</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var NODES = [{"t":"Jay Lee Universe","label":"Jay Lee Universe","cat":"core","hub":true,"st":"작가 · 소설가 — 책 4종 · 연재 5편 · 채널 5곳","sum":["물류의 5,000년을 읽고, 인간과 기계 사이 2밀리미터를 쓰는 작가의 우주. 2026년 12월 기준 책 네 권과 연재 다섯 편, 채널 다섯 곳이 여기서 갈라집니다.","영문판 두 종은 Amazon KDP로, 『피클에게 말을 거는 법』은 교보문고 POD로 나왔습니다. 카드를 열면 그 작품으로 바로 가는 공개 링크가 함께 뜹니다.","끌어서 돌리고, 두 손가락으로 확대하고, 노드를 눌러 보세요."],"m":[["책","4종"],["연재","5편"],["채널","5곳"],["언어","KO · EN"]],"urls":[["공식 홈페이지","https://lee1597.github.io/"],["Amazon 작가 페이지","https://www.amazon.com/stores/Jay-Lee/author/B0HVK4J43S"],["Substack","https://authorjaylee.substack.com"]],"kw":"jay lee universe 홈 작가 소설가 전체 지도 물류의 5,000년을 읽고, 인간과 기계 사이 2밀리미터를 쓰는 작가의 우주. 2026년 12월 기준 책 네 권과 연재 다섯 편, 채널 다섯 곳이 여기서 갈라집니다. 영문판 두 종은 Amazon KDP로, 『피클에게 말을 거는 법』은 교보문고 POD로 나왔습니다. 카드를 열면 그 작품으로 바로 가는 공개 링크가 함께 뜹니다. 끌어서 돌리고, 두 손가락으로 확대하고, 노드를 눌러 보세요. 공식 홈페이지 Amazon 작가 페이지 Substack"},{"t":"About Jay Lee","label":"About Jay Lee","cat":"author","hub":true,"st":"물류학 박사 · 소설가 · 국립대학교 겸임교수 · 물류 정책 자문","sum":["물류학 박사이자 소설가. 국립대학교 물류학전공에서 겸임교수로 강의하고, 한국도로공사와 제주연구원의 물류 자문으로 일해 왔습니다.","화물이 실제로 움직이는 방식을 오래 들여다본 사람으로서 물류의 5,000년사를 썼고, 같은 시선을 소설로 옮겼습니다. 『욕망의 경로』는 국문 원고를 마치고 출간을 준비하고, 장편 SF 『2밀리미터의 심연』과 36계 해설 『삼십육계』는 영문판으로 아마존에 올렸습니다.","강연·인터뷰·원고·번역 문의는 아래 작가 메일로 받습니다. 약력과 표지 이미지, 인터뷰 가능 주제는 프레스 키트 한 장에 모아 두었습니다."],"m":[["전공","물류학"],["자문","도로공사 · 제주연구원"],["집필","물류사 · SF · 로맨스"],["문의","authorjaylee@gmail.com"]],"urls":[["소개 전문","https://lee1597.github.io/#about"],["프레스 키트","https://lee1597.github.io/press.html"],["메일 보내기","mailto:authorjaylee@gmail.com"]],"kw":"about 소개 약력 프로필 물류학 박사 소설가 겸임교수 자문 press kit 물류학 박사이자 소설가. 국립대학교 물류학전공에서 겸임교수로 강의하고, 한국도로공사와 제주연구원의 물류 자문으로 일해 왔습니다. 화물이 실제로 움직이는 방식을 오래 들여다본 사람으로서 물류의 5,000년사를 썼고, 같은 시선을 소설로 옮겼습니다. 『욕망의 경로』는 국문 원고를 마치고 출간을 준비하고, 장편 SF 『2밀리미터의 심연』과 36계 해설 『삼십육계』는 영문판으로 아마존에 올렸습니다. 강연·인터뷰·원고·번역 문의는 아래 작가 메일로 받습니다. 약력과 표지 이미지, 인터뷰 가능 주제는 프레스 키트 한 장에 모아 두었습니다. 소개 전문 프레스 키트 메일 보내기"},{"t":"책 · Books","label":"책 · Books","cat":"book","hub":true,"st":"4종 — 아마존 영문판 2종 · 교보 POD 1종 · 준비 중 1종","sum":["네 권의 책이 각기 다른 문을 두드립니다 — 물류 5,000년사 교양서, 36계 해설, 장편 SF, 그리고 피클 안내서.","영문판 두 종은 Kindle과 페이퍼백으로 함께 나와 있고, 『피클에게 말을 거는 법』은 교보문고 POD로만 유통합니다."],"m":[["책","4종"],["영문판","2종"],["ISBN","1종"],["트레일러","2편"]],"urls":[["책 전체 보기","https://lee1597.github.io/#books"]],"kw":"책 books 도서 목록 네 권의 책이 각기 다른 문을 두드립니다 — 물류 5,000년사 교양서, 36계 해설, 장편 SF, 그리고 피클 안내서. 영문판 두 종은 Kindle과 페이퍼백으로 함께 나와 있고, 『피클에게 말을 거는 법』은 교보문고 POD로만 유통합니다. 책 전체 보기"},{"t":"2 Millimeters of the Abyss","label":"2 Millimeters of the Abyss","cat":"book","hub":false,"st":"Amazon KDP · Kindle $4.99 · Paperback $9.99","sum":["2070년 인류는 지구의 운영을 초지능 Deus에게 넘겼고, 2140년 11월 3일 태양 흑점 폭발이 지구를 향합니다. 완벽을 설계할 수 있게 된 시대에 인간에게 무엇이 남는지 묻는 장편 SF. 국문 원제는 『2밀리미터의 심연』.","영문판 부제는 A Record of the Distance God Could Never Cross. Kindle과 페이퍼백(164쪽)으로 함께 나왔고, 공식 트레일러가 유튜브에 있습니다."],"m":[["형식","Kindle · Paperback"],["Kindle","$4.99"],["Paperback","$9.99"],["쪽수","164쪽"]],"urls":[["Kindle","https://www.amazon.com/dp/B0HVKCXP1P"],["Paperback","https://www.amazon.com/dp/B0HVN6XLB6"],["트레일러","https://youtu.be/nN74XzN-Us4"],["책 페이지","https://lee1597.github.io/books/2mm/"]],"kw":"2mm 2밀리미터의 심연 science fiction SF 소설 아마존 kindle paperback 2070년 인류는 지구의 운영을 초지능 Deus에게 넘겼고, 2140년 11월 3일 태양 흑점 폭발이 지구를 향합니다. 완벽을 설계할 수 있게 된 시대에 인간에게 무엇이 남는지 묻는 장편 SF. 국문 원제는 『2밀리미터의 심연』. 영문판 부제는 A Record of the Distance God Could Never Cross. Kindle과 페이퍼백(164쪽)으로 함께 나왔고, 공식 트레일러가 유튜브에 있습니다. Kindle Paperback 트레일러 책 페이지"},{"t":"The Thirty-Six Stratagems","label":"The Thirty-Six Stratagems","cat":"book","hub":false,"st":"Amazon KDP · Kindle $9.99 · Paperback $24.99","sum":["저자도 연대도 없이 2,000년을 전해 내려온 36계를 AI 시대의 언어로 다시 읽습니다. 2024년 12월의 정렬 기만(alignment faking) 실험은 새로운 실패가 아니라 1계 '만천과해'였습니다.","36계 전문과 역사적 전장, 현대의 사례, 대응법, 69개의 비교표를 담은 468쪽 인문·교양서. 국문 원제는 『삼십육계』.","영문판 부제는 Ancient Strategy for the Age of AI."],"m":[["쪽수","468쪽"],["Kindle","$9.99"],["Paperback","$24.99"],["비교표","69개"]],"urls":[["Kindle","https://www.amazon.com/dp/B0HVPS46ST"],["Paperback","https://www.amazon.com/dp/B0HVPV6GYY"],["트레일러","https://youtu.be/O0_iG5lqB8E"],["책 페이지","https://lee1597.github.io/books/36/"]],"kw":"36계 삼십육계 thirty-six stratagems 병법 전략 AI 인문 교양 아마존 저자도 연대도 없이 2,000년을 전해 내려온 36계를 AI 시대의 언어로 다시 읽습니다. 2024년 12월의 정렬 기만(alignment faking) 실험은 새로운 실패가 아니라 1계 '만천과해'였습니다. 36계 전문과 역사적 전장, 현대의 사례, 대응법, 69개의 비교표를 담은 468쪽 인문·교양서. 국문 원제는 『삼십육계』. 영문판 부제는 Ancient Strategy for the Age of AI. Kindle Paperback 트레일러 책 페이지"},{"t":"The Path of Desire","label":"The Path of Desire","cat":"book","hub":false,"st":"국문 『욕망의 경로』 · 영문판 준비 중","sum":["향신료와 비단, 철도와 컨테이너, 그리고 문 앞의 새벽 배송. 인간의 욕망이 어떻게 세계의 혈관을 만들었는지 추적한 물류 5,000년사입니다.","국문 원고 A4 259쪽은 완성되어 출간을 준비하고 있고, 영문판 The Path of Desire: A 5,000-Year History of Logistics를 함께 옮기고 있습니다. 출간 소식은 Substack에서 가장 먼저 전합니다."],"m":[["분량","A4 259쪽"],["분야","물류사 · 교양"],["국문","원고 완성"],["영문","준비 중"]],"urls":[["책 페이지","https://lee1597.github.io/books/path/"],["출간 소식 (Substack)","https://authorjaylee.substack.com"]],"kw":"욕망의 경로 path of desire 물류 5000년사 교양서 향신료 비단 컨테이너 향신료와 비단, 철도와 컨테이너, 그리고 문 앞의 새벽 배송. 인간의 욕망이 어떻게 세계의 혈관을 만들었는지 추적한 물류 5,000년사입니다. 국문 원고 A4 259쪽은 완성되어 출간을 준비하고 있고, 영문판 The Path of Desire: A 5,000-Year History of Logistics를 함께 옮기고 있습니다. 출간 소식은 Substack에서 가장 먼저 전합니다. 책 페이지 출간 소식 (Substack)"},{"t":"피클에게 말을 거는 법","label":"피클에게 말을 거는 법","cat":"book","hub":false,"st":"교보문고 POD · 146쪽 · 13,800원 · ISBN 978-89-24-29443-9","sum":["AI 비서에게 일을 맡기는 가장 다정한 방법. 무엇을 맡기고 무엇을 맡기지 않을지, 로그인과 결제를 어디까지 허락할지 30장의 실제 화면과 함께 차근차근 안내합니다.","2026년 12월 18일 발행, 국문 단행본 146쪽. 교보문고 POD로만 유통합니다."],"m":[["쪽수","146쪽"],["가격","13,800원"],["발행","2026-12-18"],["ISBN","978-89-24-29443-9"]],"urls":[["교보문고에서 보기","https://product.kyobobook.co.kr/detail/S000222180291"],["책 페이지","https://lee1597.github.io/books/pickle/"]],"kw":"피클에게 말을 거는 법 how to talk to pickle 안내서 교보 pod ai 비서 AI 비서에게 일을 맡기는 가장 다정한 방법. 무엇을 맡기고 무엇을 맡기지 않을지, 로그인과 결제를 어디까지 허락할지 30장의 실제 화면과 함께 차근차근 안내합니다. 2026년 12월 18일 발행, 국문 단행본 146쪽. 교보문고 POD로만 유통합니다. 교보문고에서 보기 책 페이지"},{"t":"연재 · Serials","label":"연재 · Serials","cat":"serial","hub":true,"st":"네이버웹소설 3편 · 티스토리 · 브런치 · Substack","sum":["소설 셋은 네이버웹소설에, 물류 5,000년사는 티스토리와 유튜브에, 사물의 역사는 브런치에 있습니다.","매주 이어지는 글은 대개 예약 발행으로 굴러가고, 영문 에세이는 Substack에 모입니다."],"m":[["웹소설","3편"],["티스토리","물류 오디세이"],["브런치","사물의 연대기"],["영문","Substack"]],"urls":[["연재 전체 보기","https://lee1597.github.io/#writing"]],"kw":"연재 serials 웹소설 티스토리 브런치 연재 목록 소설 셋은 네이버웹소설에, 물류 5,000년사는 티스토리와 유튜브에, 사물의 역사는 브런치에 있습니다. 매주 이어지는 글은 대개 예약 발행으로 굴러가고, 영문 에세이는 Substack에 모입니다. 연재 전체 보기"},{"t":"계약은 100일","label":"계약은 100일","cat":"serial","hub":false,"st":"네이버웹소설 챌린지리그 · 로맨스 판타지 · 매일 연재","sum":["계약 기간은 100일, 연정을 품으면 그 즉시 계약은 파기된다. 냉혹한 북부 대공이 서명 직전, 아무도 모르게 조항 하나를 더 적어 넣었습니다.","프롤로그와 본편 84화, 외전 5화를 합쳐 90편. D-100에서 D-DAY까지 매일 밤 한 화씩 올라가고, 같은 이야기가 유튜브 『100초극장』에서 100초 실사 영상으로도 이어집니다."],"m":[["구성","90편 (본편 84 + 외전 5)"],["장르","로맨스 판타지"],["연재","매일 21:00"],["플랫폼","네이버웹소설"]],"urls":[["네이버웹소설에서 읽기","https://novel.naver.com/challenge/list?novelId=1255253"],["100초극장","https://www.youtube.com/channel/UCeXhleIMVSxz3BHt6ORcOtA"]],"kw":"계약은 100일 그가 먼저 미쳐간다 로판 로맨스 판타지 네이버웹소설 현봉거사 100초극장 계약 기간은 100일, 연정을 품으면 그 즉시 계약은 파기된다. 냉혹한 북부 대공이 서명 직전, 아무도 모르게 조항 하나를 더 적어 넣었습니다. 프롤로그와 본편 84화, 외전 5화를 합쳐 90편. D-100에서 D-DAY까지 매일 밤 한 화씩 올라가고, 같은 이야기가 유튜브 『100초극장』에서 100초 실사 영상으로도 이어집니다. 네이버웹소설에서 읽기 100초극장"},{"t":"너와 나의 은밀한 규칙","label":"너와 나의 은밀한 규칙","cat":"serial","hub":false,"st":"네이버웹소설 챌린지리그 · 일상 로맨스 · 44화 완결","sum":["상처를 가진 두 사람이 자기만의 언어를 만들어 가는 일상 로맨스 · 치유물. 44화로 완결됩니다.","매일 21:00 한 화씩 올라가고, 마지막 화는 2027년 1월 4일입니다. 같은 이야기의 짧은 영상이 『100초극장』에 함께 올라갑니다."],"m":[["구성","44화"],["장르","일상 로맨스 · 치유"],["연재","매일 21:00"],["마지막 화","2027-01-04"]],"urls":[["네이버웹소설에서 읽기","https://novel.naver.com/challenge/list?novelId=1254987"]],"kw":"너와 나의 은밀한 규칙 규칙 로맨스 치유물 네이버웹소설 현봉거사 챌린지리그 상처를 가진 두 사람이 자기만의 언어를 만들어 가는 일상 로맨스 · 치유물. 44화로 완결됩니다. 매일 21:00 한 화씩 올라가고, 마지막 화는 2027년 1월 4일입니다. 같은 이야기의 짧은 영상이 『100초극장』에 함께 올라갑니다. 네이버웹소설에서 읽기"},{"t":"태자귀","label":"태자귀","cat":"serial","hub":false,"st":"네이버웹소설 · 12편 완결 (2026-06-09)","sum":["1671년 경신대기근과 현대 자본을 잇는 한국형 오컬트 · 역사 스릴러. 『성호사설』의 염매(魘魅) 기록이 모티프입니다.","폐허가 된 사당에서 지문 인식 도어락이 돌아가는 장면이 주제를 가장 선명하게 보여 주고, 악귀를 없애는 대신 달래 보내는 한국형 해원으로 닫습니다. 정식 제목은 『태자귀: 아귀들의 요람』."],"m":[["구성","12편"],["완결","2026-06-09"],["무대","1671 ↔ 현대"],["장르","오컬트 · 역사"]],"urls":[["네이버웹소설에서 읽기","https://novel.naver.com/challenge/list?novelId=1233401"]],"kw":"태자귀 아귀들의 요람 오컬트 역사 스릴러 경신대기근 성호사설 염매 해원 완결 1671년 경신대기근과 현대 자본을 잇는 한국형 오컬트 · 역사 스릴러. 『성호사설』의 염매(魘魅) 기록이 모티프입니다. 폐허가 된 사당에서 지문 인식 도어락이 돌아가는 장면이 주제를 가장 선명하게 보여 주고, 악귀를 없애는 대신 달래 보내는 한국형 해원으로 닫습니다. 정식 제목은 『태자귀: 아귀들의 요람』. 네이버웹소설에서 읽기"},{"t":"물류 오디세이","label":"물류 오디세이","cat":"serial","hub":false,"st":"티스토리 연재 · 매주 화·목 08:00","sum":["향신료 길에서 컨테이너까지, 물류로 인류 문명을 읽는 연재. 1부부터 9부까지 완주했습니다.","퍼블릭 도메인과 CC0 사료 사진을 먼저 넣고, 소장처와 라이선스를 함께 적습니다. 같은 회차가 유튜브 다큐와 인스타그램 릴스로도 이어지고, 영어 블로그에 나란히 오릅니다."],"m":[["주기","화 · 목 08:00"],["구성","1~9부 완주"],["사료","PD · CC0"],["플랫폼","티스토리"]],"urls":[["티스토리에서 읽기","https://ajowara.tistory.com/"],["영문 블로그","https://logisticsodyssey.blogspot.com/"],["유튜브 다큐","https://www.youtube.com/channel/UCItOnaA3Ru4V-zGbP3jFPOw"]],"kw":"물류 오디세이 logistics odyssey 티스토리 문명사 사료 연재 향신료 길에서 컨테이너까지, 물류로 인류 문명을 읽는 연재. 1부부터 9부까지 완주했습니다. 퍼블릭 도메인과 CC0 사료 사진을 먼저 넣고, 소장처와 라이선스를 함께 적습니다. 같은 회차가 유튜브 다큐와 인스타그램 릴스로도 이어지고, 영어 블로그에 나란히 오릅니다. 티스토리에서 읽기 영문 블로그 유튜브 다큐"},{"t":"사물의 연대기","label":"사물의 연대기","cat":"serial","hub":false,"st":"브런치 연재 · 매주 화·금 08:00","sum":["성냥, 우산, 자물쇠. 평범한 사물이 어떻게 지금의 모습이 되었는지 따라가는 사물의 역사 연재입니다.","장면 묘사로 열고 소제목별로 역사를 지나 현재의 질문으로 닫는 3,700자 안팎의 글. 오픈 라이선스 이미지를 출처와 함께 싣습니다."],"m":[["주기","화 · 금 08:00"],["분량","3,700자"],["플랫폼","브런치"],["이미지","오픈 라이선스"]],"urls":[["브런치에서 읽기","https://brunch.co.kr/@ajowara"]],"kw":"사물의 연대기 chronicles of objects 브런치 성냥 우산 자물쇠 사물사 역사 성냥, 우산, 자물쇠. 평범한 사물이 어떻게 지금의 모습이 되었는지 따라가는 사물의 역사 연재입니다. 장면 묘사로 열고 소제목별로 역사를 지나 현재의 질문으로 닫는 3,700자 안팎의 글. 오픈 라이선스 이미지를 출처와 함께 싣습니다. 브런치에서 읽기"},{"t":"100초극장","label":"100초극장","cat":"media","hub":false,"st":"YouTube · 웹소설을 100초 실사 영상으로","sum":["웹소설 한 편을 정확히 100초의 실사 영화로 옮기는 채널. 9:16 세로 화면, 9컷 × 10초, 마지막에 원작으로 가는 QR 카드가 붙습니다.","『계약은 100일』에서 시작해 『너와 나의 은밀한 규칙』으로 이어집니다. 대사는 자막으로, 목소리는 음악으로 채웁니다."],"m":[["길이","100초"],["화면","9:16 · 24fps"],["구성","9컷 × 10초"],["플랫폼","YouTube"]],"urls":[["유튜브 채널","https://www.youtube.com/channel/UCeXhleIMVSxz3BHt6ORcOtA"]],"kw":"100초극장 100초 극장 쇼츠 shorts 실사 영화 웹소설 유튜브 웹소설 한 편을 정확히 100초의 실사 영화로 옮기는 채널. 9:16 세로 화면, 9컷 × 10초, 마지막에 원작으로 가는 QR 카드가 붙습니다. 『계약은 100일』에서 시작해 『너와 나의 은밀한 규칙』으로 이어집니다. 대사는 자막으로, 목소리는 음악으로 채웁니다. 유튜브 채널"},{"t":"물류 오디세이 · 영상","label":"물류 오디세이 · 영상","cat":"media","hub":false,"st":"YouTube 롱폼 다큐 + Instagram 릴스","sum":["티스토리 연재를 롱폼 다큐로 만들고, 같은 회차를 9:16 릴스로 인스타그램에 유통합니다.","물류의 5,000년을 실제 사료 사진과 지도로 따라가는 다큐. 특별판은 『욕망의 경로』의 사료 트레일러로 이어집니다."],"m":[["형식","롱폼 다큐"],["재유통","인스타 릴스"],["소재","물류 5,000년"],["플랫폼","YouTube · Instagram"]],"urls":[["유튜브 채널","https://www.youtube.com/channel/UCItOnaA3Ru4V-zGbP3jFPOw"],["인스타그램","https://www.instagram.com/jaylee_odyssey/"],["Threads","https://www.threads.com/@jaylee_odyssey"]],"kw":"물류 오디세이 영상 유튜브 다큐 인스타그램 릴스 reels threads 티스토리 연재를 롱폼 다큐로 만들고, 같은 회차를 9:16 릴스로 인스타그램에 유통합니다. 물류의 5,000년을 실제 사료 사진과 지도로 따라가는 다큐. 특별판은 『욕망의 경로』의 사료 트레일러로 이어집니다. 유튜브 채널 인스타그램 Threads"},{"t":"Substack","label":"Substack","cat":"media","hub":false,"st":"English essays · 소설과 논픽션 사이","sum":["영어로 쓰는 에세이 채널. 『삼십육계』의 첫 계를 2024년 12월 정렬 기만 실험과 겹쳐 읽은 글, 『2밀리미터의 심연』의 세계를 짧게 다시 쓰는 글이 올라와 있습니다.","한국어 원고를 바탕으로 AI 보조의 도움을 받아 쓰고, 인용한 수치와 논문은 원문과 직접 대조합니다. 무료로 구독할 수 있습니다."],"m":[["언어","English"],["주제","AI · 전략 · SF"],["구독","무료"],["플랫폼","Substack"]],"urls":[["Substack","https://authorjaylee.substack.com"],["무료 구독","https://authorjaylee.substack.com/subscribe"]],"kw":"substack 에세이 essay english alignment faking 36계 2mm 칼럼 구독 영어로 쓰는 에세이 채널. 『삼십육계』의 첫 계를 2024년 12월 정렬 기만 실험과 겹쳐 읽은 글, 『2밀리미터의 심연』의 세계를 짧게 다시 쓰는 글이 올라와 있습니다. 한국어 원고를 바탕으로 AI 보조의 도움을 받아 쓰고, 인용한 수치와 논문은 원문과 직접 대조합니다. 무료로 구독할 수 있습니다. Substack 무료 구독"},{"t":"Medium & X","label":"Medium & X","cat":"media","hub":false,"st":"긴 글과 짧은 소식 — Medium · X","sum":["긴 글은 Medium에, 짧은 소식과 영상은 X에 올립니다. 새 연재와 출간 소식이 가장 먼저 지나가는 자리입니다.","영상 클립은 인스타그램과 Threads에도 함께 올라갑니다."],"m":[["Medium","에세이 아카이브"],["X","짧은 소식"],["언어","English"],["클립","Instagram · Threads"]],"urls":[["Medium","https://medium.com/@jaylee36"],["X","https://x.com/IyeongjaeM85850"]],"kw":"medium x twitter 짧은 글 소식 에세이 긴 글은 Medium에, 짧은 소식과 영상은 X에 올립니다. 새 연재와 출간 소식이 가장 먼저 지나가는 자리입니다. 영상 클립은 인스타그램과 Threads에도 함께 올라갑니다. Medium X"},{"t":"Goodreads & Open Library","label":"Goodreads & Open Library","cat":"media","hub":false,"st":"서지 정보와 독자 리뷰가 모이는 곳","sum":["작가 프로필과 책 정보가 독자 리뷰 플랫폼과 오픈 라이브러리에 등록되어 있습니다. 도서관과 서점이 서지 정보를 확인할 때 쓰는 공개 레코드입니다.","Goodreads 작가 페이지에서 새 책 소식을 받아 볼 수 있고, Open Library에서는 서지 레코드를 확인할 수 있습니다."],"m":[["Goodreads","작가 페이지"],["Open Library","작가 레코드"],["언어","English"],["용도","서지 · 리뷰"]],"urls":[["Goodreads","https://www.goodreads.com/author/show/74990558.Jay_Lee"],["Open Library","https://openlibrary.org/authors/OL17072951A"]],"kw":"goodreads open library 서지 리뷰 도서관 isbn 레코드 작가 프로필과 책 정보가 독자 리뷰 플랫폼과 오픈 라이브러리에 등록되어 있습니다. 도서관과 서점이 서지 정보를 확인할 때 쓰는 공개 레코드입니다. Goodreads 작가 페이지에서 새 책 소식을 받아 볼 수 있고, Open Library에서는 서지 레코드를 확인할 수 있습니다. Goodreads Open Library"}];
+  var LINKS = [[0,1],[0,2],[0,7],[0,13],[0,14],[0,15],[0,16],[0,17],[2,3],[2,4],[2,5],[2,6],[7,8],[7,9],[7,10],[7,11],[7,12],[1,2],[1,15],[1,17],[1,6],[3,15],[3,17],[4,15],[4,17],[4,16],[5,15],[5,11],[5,14],[8,13],[9,13],[11,14],[11,12],[15,16]];
+
+  var CATS = [
+    {k:'core',   n:'Universe',  c:'#ffd479'},
+    {k:'author', n:'작가 소개',  c:'#ff6b81'},
+    {k:'book',   n:'책',        c:'#ff9f43'},
+    {k:'serial', n:'연재',      c:'#ffd43b'},
+    {k:'media',  n:'채널',      c:'#51cf66'}
+  ];
+  var CATBY = {};
+  for (var ci=0; ci<CATS.length; ci++) CATBY[CATS[ci].k] = CATS[ci];
+
+  var TAU = Math.PI * 2;
+  var W = 0, H = 0, DPR = 1;
+  var cv = document.getElementById('stage');
+  var ctx = cv.getContext('2d');
+
+  var cam  = {yaw:-0.55, pitch:0.26, zoom:1, fx:0, fy:0, fz:0, bx:0, by:0};
+  var camT = {yaw:-0.55, pitch:0.26, zoom:1, fx:0, fy:0, fz:0, bx:0, by:0};
+  var fit = 1, fitT = 1, fitR = 1, cardOpen = false;
+  var autoRotate = true, dragging = false, selected = null;
+  var filter = 'all', query = '';
+  var isWide = false, reduced = false;
+  var elapsed = 0, prog = 0;
+  var hudH = 140, bottomPad = 54, baseBy = 0, baseBx = 0, booted = false;
+
+  try { reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch(e){}
+  if (reduced) autoRotate = false;
+
+  /* ── categories / node setup ───────────────────────────── */
+  for (var ni=0; ni<NODES.length; ni++){
+    var n = NODES[ni];
+    n.i = ni;
+    n.x = n.y = n.z = 0;
+    n.vx = n.vy = n.vz = 0;
+    n.ax = n.ay = n.az = 0;
+    n.a = 0; n.aT = 1;
+    n.nb = []; n.deg = 0;
+    n.catObj = CATBY[n.cat] || CATBY.guide;
+    n.mass = (n.cat === 'core') ? 7.5 : (n.hub ? 2.4 : 1);
+    n.baseR = (n.cat === 'core') ? 9.5 : (n.hub ? 5.4 : 3.3);
+    n.vis = true;
+    if (!n.label) n.label = n.t;
+    if (!n.kw) n.kw = '';
+    n.kw = (n.kw + ' ' + n.t + ' ' + n.label + ' ' + (n.st||'')).toLowerCase();
+  }
+  for (var li=0; li<LINKS.length; li++){
+    var A = NODES[LINKS[li][0]], B = NODES[LINKS[li][1]];
+    A.nb.push(B.i); B.nb.push(A.i); A.deg++; B.deg++;
+  }
+  for (var lj=0; lj<LINKS.length; lj++){
+    var a2 = NODES[LINKS[lj][0]], b2 = NODES[LINKS[lj][1]];
+    LINKS[lj][2] = Math.min(255, 68 + 3.6 * (a2.deg + b2.deg));
+    LINKS[lj][3] = 0.020 + 0.010 * (2 / (1 + Math.min(a2.deg, b2.deg) * 0.12));
+  }
+
+  /* ── anchors: one lobe per area ────────────────────────── */
+  var RAW = {
+    core:[0,0,0],
+    author:[0.30,0.74,0.20], book:[0.10,0.98,-0.10], serial:[-0.62,-0.56,0.28],
+    media:[0.86,-0.20,0.12]
+  };
+  var ANCHR = 360;
+  var ANCH = {};
+  for (var k in RAW){
+    var v = RAW[k], L = Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2]) || 1;
+    ANCH[k] = [v[0]/L*ANCHR, v[1]/L*ANCHR, v[2]/L*ANCHR];
+  }
+
+  var seed = 20261217;
+  function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  function jitter(s){ return (rnd() * 2 - 1) * s; }
+
+  for (var pi=0; pi<NODES.length; pi++){
+    var pn = NODES[pi], an = ANCH[pn.cat] || [0,0,0];
+    if (pn.cat === 'core'){ pn.x = jitter(6); pn.y = jitter(6); pn.z = jitter(6); continue; }
+    var scale = pn.hub ? 0.70 : (0.52 + rnd() * 0.46);
+    pn.x = an[0] * scale + jitter(78);
+    pn.y = an[1] * scale + jitter(78);
+    pn.z = an[2] * scale + jitter(78);
+  }
+
+  /* ── physics ──────────────────────────────────────────── */
+  var REP = 4.2e5, REP_SOFT = 170, FMAX = 110;
+  var KANCH = 0.011, KCENTER = 0.0025, DAMP = 0.845, F2V = 0.0045;
+
+  function physics(dt){
+    var h = Math.min(Math.max(dt, 0.004), 0.05) * 60;
+    var i, j, N = NODES.length, a, b, dx, dy, dz, d2, d, f, ux, uy, uz;
+
+    for (i=0;i<N;i++){ a = NODES[i]; a.ax = 0; a.ay = 0; a.az = 0; }
+
+    for (i=0;i<N;i++){
+      a = NODES[i];
+      for (j=i+1;j<N;j++){
+        b = NODES[j];
+        dx = b.x - a.x; dy = b.y - a.y; dz = b.z - a.z;
+        d2 = dx*dx + dy*dy + dz*dz;
+        if (d2 < 25){
+          dx += ((a.i * 7 + 3) % 11 - 5) * 0.6;
+          dy += ((b.i * 5 + 7) % 13 - 6) * 0.6;
+          dz += ((a.i + b.i) % 7 - 3) * 0.6 + 0.8;
+          d2 = dx*dx + dy*dy + dz*dz;
+        }
+        d = Math.sqrt(d2) || 1;
+        f = REP / (d2 + REP_SOFT);
+        if (f > FMAX) f = FMAX;
+        ux = dx/d; uy = dy/d; uz = dz/d;
+        a.ax -= ux*f; a.ay -= uy*f; a.az -= uz*f;
+        b.ax += ux*f; b.ay += uy*f; b.az += uz*f;
+      }
+    }
+
+    for (i=0;i<LINKS.length;i++){
+      var Lk = LINKS[i];
+      a = NODES[Lk[0]]; b = NODES[Lk[1]];
+      dx = b.x - a.x; dy = b.y - a.y; dz = b.z - a.z;
+      d = Math.sqrt(dx*dx + dy*dy + dz*dz) || 1;
+      f = (d - Lk[2]) * Lk[3];
+      ux = dx/d; uy = dy/d; uz = dz/d;
+      a.ax += ux*f; a.ay += uy*f; a.az += uz*f;
+      b.ax -= ux*f; b.ay -= uy*f; b.az -= uz*f;
+    }
+
+    for (i=0;i<N;i++){
+      a = NODES[i];
+      if (a.cat === 'core'){
+        a.ax -= a.x * 0.06; a.ay -= a.y * 0.06; a.az -= a.z * 0.06;
+      } else {
+        var anc = ANCH[a.cat] || [0,0,0];
+        a.ax += (anc[0] - a.x) * KANCH;
+        a.ay += (anc[1] - a.y) * KANCH;
+        a.az += (anc[2] - a.z) * KANCH;
+        a.ax -= a.x * KCENTER; a.ay -= a.y * KCENTER; a.az -= a.z * KCENTER;
+      }
+    }
+
+    var damp = Math.pow(DAMP, h);
+    for (i=0;i<N;i++){
+      a = NODES[i];
+      a.vx = (a.vx + (a.ax / a.mass) * F2V * h) * damp;
+      a.vy = (a.vy + (a.ay / a.mass) * F2V * h) * damp;
+      a.vz = (a.vz + (a.az / a.mass) * F2V * h) * damp;
+      a.x += a.vx * h;
+      a.y += a.vy * h;
+      a.z += a.vz * h;
+    }
+  }
+
+  /* ── glow sprites ─────────────────────────────────────── */
+  function rgba(hex, al){
+    var h2 = hex.replace('#','');
+    var r = parseInt(h2.substr(0,2),16), g = parseInt(h2.substr(2,2),16), b = parseInt(h2.substr(4,2),16);
+    return 'rgba(' + r + ',' + g + ',' + b + ',' + al + ')';
+  }
+  var sprites = {};
+  function makeSprite(color){
+    var S = 128, c = document.createElement('canvas');
+    c.width = S; c.height = S;
+    var g = c.getContext('2d');
+    var grd = g.createRadialGradient(S/2,S/2,0,S/2,S/2,S/2);
+    grd.addColorStop(0, rgba('#ffffff', 0.92));
+    grd.addColorStop(0.16, rgba(color, 0.78));
+    grd.addColorStop(0.42, rgba(color, 0.30));
+    grd.addColorStop(0.72, rgba(color, 0.07));
+    grd.addColorStop(1, rgba(color, 0));
+    g.fillStyle = grd;
+    g.fillRect(0,0,S,S);
+    return c;
+  }
+  for (var sc=0; sc<CATS.length; sc++) sprites[CATS[sc].k] = makeSprite(CATS[sc].c);
+
+  /* ── stars ────────────────────────────────────────────── */
+  var STARS = [];
+  for (var si=0; si<190; si++){
+    STARS.push({u: rnd(), v: rnd(), s: 0.5 + rnd()*1.5, p: rnd()*TAU, o: 0.10 + rnd()*0.42});
+  }
+
+  /* ── camera / projection ──────────────────────────────── */
+  var FOCAL = 1150;
+  function project(p, noFocus, noFit){
+    var x = p.x - (noFocus ? 0 : cam.fx);
+    var y = p.y - (noFocus ? 0 : cam.fy);
+    var z = p.z - (noFocus ? 0 : cam.fz);
+    var cyw = Math.cos(cam.yaw), syw = Math.sin(cam.yaw);
+    var x1 = x*cyw - z*syw;
+    var z1 = x*syw + z*cyw;
+    var cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    var y2 = y*cp - z1*sp;
+    var z2 = y*sp + z1*cp;
+    var persp = FOCAL / (FOCAL + z2);
+    if (persp < 0.05) persp = 0.05;
+    var s = persp * (noFit ? 1 : fit * cam.zoom);
+    return {x: W*0.5 + cam.bx + x1*s, y: H*0.5 + cam.by + y2*s, z: z2, s: s, pr: persp};
+  }
+
+  function resize(){
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR);
+    cv.height = Math.round(H * DPR);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    isWide = W >= 860;
+    var hud = document.querySelector('.hud');
+    hudH = hud ? Math.min(H * 0.42, hud.getBoundingClientRect().height) : 140;
+    bottomPad = 54;
+    computeFit();
+  }
+
+  function projDelta(p, yaw, pitch){
+    var cyw = Math.cos(yaw), syw = Math.sin(yaw);
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var x1 = p.x*cyw - p.z*syw;
+    var z1 = p.x*syw + p.z*cyw;
+    var y2 = p.y*cp - z1*sp;
+    var z2 = p.y*sp + z1*cp;
+    var persp = FOCAL / (FOCAL + z2);
+    return [x1*persp, y2*persp];
+  }
+
+  /* 화면에 실제로 차는 크기로 맞추고, 가장 넓게 보이는 각도를 첫 화면으로 잡는다 */
+  function computeFit(){
+    var mx = 1, my = 1, q, i, dd;
+    var probes = [[-0.55,0.26],[0.9,-0.25],[2.2,0.45],[3.1,-0.5],[4.1,0.2],[5.2,0.55]];
+    for (q=0;q<probes.length;q++){
+      for (i=0;i<NODES.length;i++){
+        dd = projDelta(NODES[i], probes[q][0], probes[q][1]);
+        if (Math.abs(dd[0]) > mx) mx = Math.abs(dd[0]);
+        if (Math.abs(dd[1]) > my) my = Math.abs(dd[1]);
+      }
+    }
+    var box = availBox();
+    var halfW = Math.max(90, box.w * 0.5 - 12);
+    var halfH = Math.max(90, box.h * 0.5 - 6);
+    fit = Math.min(halfW / mx, halfH / my);
+    /* 현재 각도의 실루엣으로 한 번 더 키워 화면을 더 채운다(각도에 따라 가장자리에 걸칠 수 있음) */
+    var curX = 1e-6, curY = 1e-6, cc;
+    var cminx = 1e9, cmaxx = -1e9, cminy = 1e9, cmaxy = -1e9;
+    for (var kn=0; kn<NODES.length; kn++){
+      cc = projDelta(NODES[kn], view0.yaw, view0.pitch);
+      if (Math.abs(cc[0]) > curX) curX = Math.abs(cc[0]);
+      if (Math.abs(cc[1]) > curY) curY = Math.abs(cc[1]);
+      if (cc[0] < cminx) cminx = cc[0];
+      if (cc[0] > cmaxx) cmaxx = cc[0];
+      if (cc[1] < cminy) cminy = cc[1];
+      if (cc[1] > cmaxy) cmaxy = cc[1];
+    }
+    var fitCur = Math.min(halfW / curX, halfH / curY) * 0.96;
+    fitT = (fit + fitCur) * 0.5 * 0.94;
+    if (isWide) fitT *= 1.07;   /* 넓은 화면은 세로가 한계라 조금 더 키운다 */
+    if (!booted) fit = fitT;
+    fitR = mx;
+    /* 코어만 중앙에 두면 덩어리가 한쪽으로 밀린다 — 처음 각도의 실루엣 중심을 화면 가운데로 */
+    baseBx = box.cx - W * 0.5 - ((cminx + cmaxx) * 0.5) * fitT;
+    baseBy = box.cy - H * 0.5 - ((cminy + cmaxy) * 0.5) * fitT;
+  }
+
+  function availBox(){
+    var right = (isWide && cardOpen) ? 412 : 0;
+    var w = Math.max(240, W - right);
+    var h = Math.max(200, H - hudH - bottomPad);
+    return {w: w, h: h, cx: w * 0.5, cy: hudH + h * 0.5};
+  }
+
+  var view0 = {yaw:-0.55, pitch:0.3};
+  function pickOpeningView(){
+    var best = null, bestScore = -1;
+    var halfW = Math.max(96, W * 0.5 - 14);
+    var halfH = Math.max(96, (H - hudH - bottomPad) * 0.5);
+    var r0 = halfW / halfH;                       // 화면이 허락하는 가로/세로 비
+    for (var yw = 0; yw < TAU; yw += 0.09){
+      for (var pn = 0; pn < 3; pn++){
+        var pt = 0.22 + pn * 0.08;
+        var minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+        for (var i=0;i<NODES.length;i++){
+          var dd = projDelta(NODES[i], yw, pt);
+          if (dd[0] < minx) minx = dd[0];
+          if (dd[0] > maxx) maxx = dd[0];
+          if (dd[1] < miny) miny = dd[1];
+          if (dd[1] > maxy) maxy = dd[1];
+        }
+        var sw = maxx - minx, sh = Math.max(1, maxy - miny);
+        var ratio = sw / sh;
+        var score = Math.sqrt(sw * sh) * Math.exp(-0.7 * Math.abs(Math.log(ratio / r0)));
+        if (score > bestScore){ bestScore = score; best = {yaw: yw, pitch: pt}; }
+      }
+    }
+    if (best){ view0 = best; }
+    cam.yaw = camT.yaw = view0.yaw;
+    cam.pitch = camT.pitch = view0.pitch;
+  }
+
+  /* ── warm-up so the first frame is already a settled cloud ─ */
+  for (var w=0; w<760; w++) physics(1/60);
+  resize();
+  pickOpeningView();
+  computeFit();
+  booted = true;
+
+  /* ── update ───────────────────────────────────────────── */
+  function update(dt){
+    elapsed += dt;
+    if (autoRotate && !dragging && selected === null) camT.yaw += dt * 0.105;
+
+    if (selected !== null){
+      var sn = NODES[selected];
+      camT.fx = sn.x; camT.fy = sn.y; camT.fz = sn.z;
+    }
+    var cardShift = 0;
+    if (selected !== null && !isWide){
+      cardShift = -H * 0.17;
+      var lowestCenter = hudH + 78 - (H * 0.5 + baseBy);
+      if (cardShift < lowestCenter) cardShift = lowestCenter;
+    }
+    camT.by = baseBy + cardShift;
+    camT.bx = baseBx;
+    fit += (fitT - fit) * (1 - Math.pow(0.02, dt));
+
+    var k = 1 - Math.pow(0.002, dt);       // frame-rate independent ease
+    cam.yaw   += (camT.yaw   - cam.yaw)   * k;
+    cam.pitch += (camT.pitch - cam.pitch) * k;
+    cam.zoom  += (camT.zoom  - cam.zoom)  * k;
+    cam.fx    += (camT.fx    - cam.fx)    * k;
+    cam.fy    += (camT.fy    - cam.fy)    * k;
+    cam.fz    += (camT.fz    - cam.fz)    * k;
+    cam.bx    += (camT.bx    - cam.bx)    * k;
+    cam.by    += (camT.by    - cam.by)    * k;
+
+    physics(dt);
+
+    var ak = 1 - Math.pow(0.01, dt);
+    for (var i=0;i<NODES.length;i++){
+      var n = NODES[i];
+      n.a += (n.aT - n.a) * ak;
+    }
+    prog += dt;
+  }
+
+  function depthA(pr){
+    var t = (pr - 0.70) / 0.86;
+    if (t < 0) t = 0; else if (t > 1) t = 1;
+    return 0.40 + 0.60 * t;
+  }
+
+  /* ── draw ─────────────────────────────────────────────── */
+  var projCache = [];
+
+  function draw(){
+    ctx.clearRect(0, 0, W, H);
+    drawStars();
+
+    var i, s;
+    projCache.length = 0;
+    for (i=0;i<NODES.length;i++){
+      s = project(NODES[i]);
+      projCache.push(s);
+      NODES[i].sx = s.x; NODES[i].sy = s.y; NODES[i].sz = s.z; NODES[i].spr = s.pr;
+    }
+
+    var coreS = projCache[0];
+    // core aura
+    var aura = 400 * (fit * cam.zoom) * 0.8 + 110;
+    ctx.globalAlpha = 0.11;
+    ctx.drawImage(sprites.core, coreS.x - aura, coreS.y - aura, aura*2, aura*2);
+
+    drawCoreRings(coreS);
+
+    drawLinks();
+
+    var order = [];
+    for (i=0;i<NODES.length;i++) order.push(i);
+    order.sort(function(o1, o2){ return projCache[o2].z - projCache[o1].z; });
+    for (i=0;i<order.length;i++) drawNode(order[i]);
+    drawLabels();
+    ctx.globalAlpha = 1;
+  }
+
+  /* 라벨은 겹치면 건너뛴다 — 코어·허브·중요도 순으로 자리를 잡는다 */
+  var labelBoxes = [];  function labelRank(a, b){
+    var pa = NODES[a], pb = NODES[b];
+    function sc(p){
+      var v = 0;
+      if (p.i === selected) v += 1000;
+      if (p.cat === 'core') v += 500;
+      if (p.hub) v += 300;
+      if (selected !== null && p.nb.indexOf(selected) >= 0) v += 120;
+      return v + p.deg * 4 + p.a * 40;
+    }
+    return sc(pb) - sc(pa);
+  }
+  function drawLabels(){
+    labelBoxes.length = 0;
+    var idxs = [];
+    for (var i=0;i<NODES.length;i++) idxs.push(i);
+    idxs.sort(labelRank);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (var k=0;k<idxs.length;k++){
+      var p = NODES[idxs[k]], s = projCache[idxs[k]];
+      var a = p.a * depthA(s.pr);
+      if (a < 0.3 || p.vis === false) continue;
+      if (s.x < 3 || s.x > W - 3 || s.y < 0 || s.y > H) continue;   /* 화면 밖 노드의 이름은 가장자리에 붙이지 않는다 */
+      var isBig = (p.cat === 'core' || p.hub);
+      var fsScale = Math.min(1.30, Math.max(0.92, cam.zoom * 0.94)) * Math.min(1.22, Math.max(1, fit / 0.46));
+      var fs = (isBig ? 12.6 : 10.8) * fsScale;
+      ctx.font = (isBig ? '700 ' : '500 ') + fs.toFixed(1) + 'px Pretendard, -apple-system, system-ui, sans-serif';
+      var w = ctx.measureText(p.label).width;
+      var r = nodeR(p, s.pr);
+      var lx = s.x, ly = s.y + Math.max(4, r * 0.9) + 5;
+      if (lx - w/2 < 8) lx = w/2 + 8;
+      if (lx + w/2 > W - 8) lx = W - 8 - w/2;
+      var box = [lx - w/2 - 2, ly - 1, w + 4, fs * 1.35 + 1];
+      var hit = false;
+      for (var b=0;b<labelBoxes.length;b++){
+        var o = labelBoxes[b];
+        if (box[0] < o[0]+o[2] && o[0] < box[0]+box[2] && box[1] < o[1]+o[3] && o[1] < box[1]+box[3]){ hit = true; break; }
+      }
+      if (hit) continue;
+      labelBoxes.push(box);
+      ctx.globalAlpha = Math.min(1, a + 0.15);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(6,8,14,.82)';
+      ctx.strokeText(p.label, lx, ly);
+      ctx.fillStyle = isBig ? '#f6f9ff' : (p.qhit && query ? '#ffe9a8' : '#c9d5ee');
+      ctx.fillText(p.label, lx, ly);
+    }
+    ctx.lineWidth = 1;
+  }
+
+  function drawStars(){
+    var dx = cam.yaw * 0.055, dy = cam.pitch * 0.045;
+    for (var i=0;i<STARS.length;i++){
+      var st = STARS[i];
+      var u = ((st.u + dx) % 1 + 1) % 1;
+      var v = ((st.v + dy) % 1 + 1) % 1;
+      var x = u * W, y = v * H;
+      if (y < 96 && x < W * 0.9) continue;
+      var tw = 0.55 + 0.45 * Math.sin(elapsed * 0.7 + st.p);
+      ctx.globalAlpha = st.o * tw * 0.75;
+      ctx.fillStyle = '#cfe0ff';
+      ctx.fillRect(x, y, st.s, st.s);
+    }
+  }
+
+  function drawCoreRings(coreS){
+    var cr = nodeR(NODES[0], coreS.pr);
+    if (cr < 2) return;
+    var pulse = 1 + 0.05 * Math.sin(elapsed * 1.5);
+    var tilt = 0.16 * Math.sin(cam.yaw * 0.7);
+    ctx.save();
+    ctx.translate(coreS.x, coreS.y);
+    ctx.rotate(tilt);
+    ctx.scale(1, 0.40);
+    for (var rg=0; rg<2; rg++){
+      var rr = cr * (3.9 + rg * 1.7) * pulse;
+      ctx.globalAlpha = 0.17 - rg * 0.06;
+      ctx.strokeStyle = '#ffd479';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, 0, TAU);
+      ctx.stroke();
+      var ang = elapsed * (0.55 + rg * 0.3) + rg * 2.1;
+      ctx.globalAlpha = 0.55 - rg * 0.15;
+      ctx.fillStyle = '#fff1c4';
+      ctx.beginPath();
+      ctx.arc(Math.cos(ang) * rr, Math.sin(ang) * rr, 1.6, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+    ctx.globalAlpha = 1;
+  }
+
+  function drawLinks(){
+    var i, A, B, sa, sb, al, base;
+    ctx.lineWidth = 1;
+    for (i=0;i<LINKS.length;i++){
+      var Lk = LINKS[i];
+      A = NODES[Lk[0]]; B = NODES[Lk[1]];
+      sa = projCache[Lk[0]]; sb = projCache[Lk[1]];
+      var mn = A.a < B.a ? A.a : B.a;
+      var pr = (sa.pr + sb.pr) * 0.5;
+      al = 0.105 * depthA(pr) * Math.min(1, mn * 1.25);
+      if (A.cat === 'core' || B.cat === 'core') al *= 0.62;   // 홈에서 뻗는 25개 선은 더 옅게
+      if (al < 0.004) continue;
+      ctx.globalAlpha = 1;
+      ctx.strokeStyle = 'rgba(126,160,235,' + al.toFixed(3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(sa.x, sa.y);
+      ctx.lineTo(sb.x, sb.y);
+      ctx.stroke();
+    }
+    if (selected !== null){
+      var sel = NODES[selected];
+      for (i=0;i<sel.nb.length;i++){
+        var oi = sel.nb[i];
+        B = NODES[oi];
+        var col = B.catObj.c;
+        ctx.strokeStyle = rgba(col, 0.46 * Math.max(0.25, B.a));
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(projCache[selected].x, projCache[selected].y);
+        ctx.lineTo(projCache[oi].x, projCache[oi].y);
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+    }
+  }
+
+  function nodeR(p, pr){
+    var sc = fit * cam.zoom;
+    if (sc > 0.56) sc = 0.56 + (sc - 0.56) * 0.25;
+    return p.baseR * Math.pow(pr, 1.15) * sc * 3.1;
+  }
+
+  function drawNode(idx){
+    var p = NODES[idx], s = projCache[idx];
+    var a = p.a * depthA(s.pr);
+    if (a < 0.015) return;
+
+    var r = nodeR(p, s.pr);
+    if (r < 0.9) return;
+
+    var halo = r * (p.cat === 'core' ? 8.5 : 4.4);
+    ctx.globalAlpha = Math.min(1, a * (p.cat === 'core' ? 0.62 : 0.46));
+    ctx.drawImage(sprites[p.cat], s.x - halo, s.y - halo, halo*2, halo*2);
+
+    ctx.globalAlpha = Math.min(1, a);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, Math.max(1.1, r * 0.60), 0, TAU);
+    ctx.fillStyle = p.catObj.c;
+    ctx.fill();
+
+    ctx.globalAlpha = Math.min(1, a * 0.92);
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, Math.max(0.7, r * 0.24), 0, TAU);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+
+    if (selected === idx){
+      ctx.globalAlpha = 0.9;
+      ctx.strokeStyle = rgba(p.catObj.c, 0.95);
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, Math.max(7, r * 1.9), 0, TAU);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    } else if (p.qhit && query){
+      ctx.globalAlpha = 0.75;
+      ctx.strokeStyle = 'rgba(255,236,178,.85)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, Math.max(6, r * 1.7), 0, TAU);
+      ctx.stroke();
+      ctx.lineWidth = 1;
+    }
+
+    if (p.hub){
+      ctx.globalAlpha = Math.min(1, a * 0.5);
+      ctx.strokeStyle = rgba(p.catObj.c, 0.55);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, Math.max(6, r * 1.55), 0, TAU);
+      ctx.stroke();
+    }
+  }
+
+  /* ── interaction ──────────────────────────────────────── */
+  var pointers = {};
+  var pcount = 0;
+  var dragMoved = 0, dragStart = 0, dragLast = {x:0, y:0}, pinch0 = 0, zoom0 = 1, pinched = false;
+
+  function hitTest(x, y){
+    var best = -1, bd = 1e9;
+    for (var i=0;i<NODES.length;i++){
+      var p = NODES[i];
+      if (!p.vis || p.a < 0.12) continue;
+      var r = nodeR(p, p.spr);
+      var hr = Math.max(15, r * 2.0);
+      var dx = p.sx - x, dy = p.sy - y;
+      var d = Math.sqrt(dx*dx + dy*dy);
+      if (d < hr && d < bd){ bd = d; best = i; }
+    }
+    return best;
+  }
+
+  function setRotate(on){
+    autoRotate = on;
+    document.getElementById('btnRotate').setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function onDown(ev){
+    pointers[ev.pointerId] = {x: ev.clientX, y: ev.clientY};
+    pcount++;
+    if (pcount === 1){
+      dragging = true;
+      dragMoved = 0;
+      dragStart = Date.now();
+      dragLast.x = ev.clientX; dragLast.y = ev.clientY;
+    } else if (pcount === 2){
+      var ids = Object.keys(pointers);
+      var p1 = pointers[ids[0]], p2 = pointers[ids[1]];
+      pinch0 = Math.sqrt(Math.pow(p1.x-p2.x,2) + Math.pow(p1.y-p2.y,2)) || 1;
+      zoom0 = camT.zoom;
+      pinched = true;
+    }
+    if (ev.pointerType === 'mouse' && pcount === 1) setRotate(false);
+    try { cv.setPointerCapture(ev.pointerId); } catch(e){}
+  }
+
+  function onMove(ev){
+    if (!pointers[ev.pointerId]) return;
+    var prev = pointers[ev.pointerId];
+    var dx = ev.clientX - prev.x, dy = ev.clientY - prev.y;
+    pointers[ev.pointerId] = {x: ev.clientX, y: ev.clientY};
+
+    if (pcount >= 2){
+      var ids = Object.keys(pointers);
+      if (ids.length >= 2){
+        var p1 = pointers[ids[0]], p2 = pointers[ids[1]];
+        var d = Math.sqrt(Math.pow(p1.x-p2.x,2) + Math.pow(p1.y-p2.y,2)) || 1;
+        camT.zoom = Math.min(3.4, Math.max(0.42, zoom0 * (d / pinch0)));
+      }
+      return;
+    }
+
+    if (dragging){
+      dragMoved += Math.abs(dx) + Math.abs(dy);
+      camT.yaw += dx * 0.0068;
+      camT.pitch = Math.max(-1.28, Math.min(1.28, camT.pitch + dy * 0.0052));
+      if (dragMoved > 10) setRotate(false);
+    }
+    if (ev.pointerType === 'mouse' && !dragging){
+      var h = hitTest(ev.clientX, ev.clientY);
+      cv.style.cursor = h >= 0 ? 'pointer' : 'grab';
+    }
+  }
+
+  function onUp(ev){
+    if (pointers[ev.pointerId]) delete pointers[ev.pointerId];
+    pcount = Math.max(0, pcount - 1);
+    if (pcount === 0){
+      var wasDrag = pinched || dragMoved > 9 || (Date.now() - dragStart) > 620;
+      if (!wasDrag && ev.clientX !== undefined){
+        var hit = hitTest(ev.clientX, ev.clientY);
+        if (hit >= 0) select(hit); else select(null);
+      }
+      dragging = false;
+      pinched = false;
+    }
+  }
+
+  cv.addEventListener('pointerdown', onDown);
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerup', onUp);
+  cv.addEventListener('pointercancel', onUp);
+  cv.addEventListener('pointerleave', function(ev){ if (ev.pointerType === 'mouse') cv.style.cursor = 'grab'; });
+  cv.addEventListener('wheel', function(ev){
+    ev.preventDefault();
+    camT.zoom = Math.min(3.4, Math.max(0.42, camT.zoom * Math.exp(-ev.deltaY * 0.0011)));
+  }, {passive: false});
+
+  /* ── chips ────────────────────────────────────────────── */
+  var chipsEl = document.getElementById('chips');
+  var chipBtns = {};
+  var counts = {};
+  for (var cn=0; cn<NODES.length; cn++){
+    var ck = NODES[cn].cat;
+    counts[ck] = (counts[ck] || 0) + 1;
+  }
+  function buildChips(){
+    var defs = [{k:'all', n:'전체', c:'#e8edf9', ct:NODES.length}];
+    for (var i=0;i<CATS.length;i++){
+      if (CATS[i].k === 'core') continue;
+      defs.push({k:CATS[i].k, n:CATS[i].n, c:CATS[i].c, ct:counts[CATS[i].k] || 0});
+    }
+    chipsEl.innerHTML = '';
+    for (var d=0; d<defs.length; d++){
+      var df = defs[d];
+      var btn = document.createElement('button');
+      btn.className = 'chip';
+      btn.type = 'button';
+      btn.setAttribute('aria-pressed', df.k === 'all' ? 'true' : 'false');
+      var dot = document.createElement('i');
+      dot.style.background = df.c;
+      btn.appendChild(dot);
+      btn.appendChild(document.createTextNode(df.n));
+      var b = document.createElement('b');
+      b.textContent = df.ct;
+      btn.appendChild(b);
+      (function(key){ btn.addEventListener('click', function(){ setFilter(key); }); })(df.k);
+      chipsEl.appendChild(btn);
+      chipBtns[df.k] = btn;
+    }
+  }
+  buildChips();
+
+  function setFilter(k){
+    filter = k;
+    for (var key in chipBtns) chipBtns[key].setAttribute('aria-pressed', key === k ? 'true' : 'false');
+    updateVisibility();
+  }
+
+  /* ── search ───────────────────────────────────────────── */
+  var qEl = document.getElementById('q');
+  var qWrap = document.getElementById('searchWrap');
+  qEl.addEventListener('input', function(){
+    query = qEl.value.trim();
+    qWrap.classList.toggle('has', qEl.value.length > 0);
+    updateVisibility();
+  });
+  document.getElementById('btnClear').addEventListener('click', function(){
+    qEl.value = ''; query = '';
+    qWrap.classList.remove('has');
+    updateVisibility();
+    qEl.focus();
+  });
+
+  function updateVisibility(){
+    var q = query.toLowerCase();
+    var shown = 0;
+    for (var i=0;i<NODES.length;i++){
+      var n = NODES[i];
+      var okCat = (filter === 'all' || n.cat === filter || n.cat === 'core');
+      var okQ = !q || n.kw.indexOf(q) >= 0;
+      n.qhit = !!q && okQ;
+      var ok = okCat && okQ;
+      if (filter !== 'all' && n.cat === 'core') ok = true;
+      n.vis = ok;
+      var a = ok ? 1 : 0.085;
+      if (ok && selected !== null && n.i !== selected && n.nb.indexOf(selected) < 0) a = 0.32;
+      n.aT = a;
+      if (ok && !(n.cat === 'core' && filter !== 'all')) shown++;
+    }
+    var sub = document.getElementById('subline');
+    var catName = '전체';
+    for (var c=0;c<CATS.length;c++) if (CATS[c].k === filter) catName = CATS[c].n;
+    var txt = '작품 ' + NODES.length + ' · 연결 ' + LINKS.length;
+    if (filter !== 'all' || q) txt += ' · ' + (q ? '“' + query + '” ' : '') + shown + '개';
+    sub.textContent = txt;
+  }
+
+  /* ── card ─────────────────────────────────────────────── */
+  var cardEl = document.getElementById('card');
+  function select(idx){
+    if (idx === selected) {
+      if (idx === null) return;
+    }
+    selected = idx;
+    if (idx === null){
+      camT.fx = 0; camT.fy = 0; camT.fz = 0;
+      camT.zoom = 1;
+      cardOpen = false;
+      document.body.classList.remove('card-open');
+      cardEl.setAttribute('aria-hidden', 'true');
+      computeFit();
+      updateVisibility();
+      return;
+    }
+    var n = NODES[idx];
+    if (!n.vis){
+      qEl.value = ''; query = ''; qWrap.classList.remove('has');
+      setFilter('all');
+    }
+    camT.zoom = 1.0;
+    setRotate(false);
+    fillCard(n);
+    cardOpen = true;
+    document.body.classList.add('card-open');
+    cardEl.setAttribute('aria-hidden', 'false');
+    cardEl.scrollTop = 0;
+    computeFit();
+    updateVisibility();
+  }
+
+  function fillCard(n){
+    var cat = n.catObj;
+    var tag = document.getElementById('cardCat');
+    tag.style.color = cat.c;
+    tag.style.borderColor = rgba(cat.c, 0.35);
+    tag.style.background = rgba(cat.c, 0.10);
+    tag.firstElementChild.style.background = cat.c;
+    tag.lastElementChild.textContent = cat.n;
+
+    document.getElementById('cardTitle').textContent = n.t;
+    var st = document.getElementById('cardStatus');
+    st.textContent = n.st || '';
+    st.style.display = n.st ? 'block' : 'none';
+
+    /* 작품·채널로 바로 가는 공개 링크 */
+    var goEl = document.getElementById('cardGo');
+    goEl.innerHTML = '';
+    var go = n.urls || [];
+    goEl.style.display = go.length ? 'flex' : 'none';
+    for (var u=0; u<go.length; u++){
+      var href = go[u][1];
+      var a = document.createElement('a');
+      a.className = 'golink';
+      a.href = href;
+      var isMail = href.indexOf('mailto:') === 0;
+      if (!isMail){ a.target = '_blank'; a.rel = 'noopener'; }
+      var dot = document.createElement('i'); dot.style.background = cat.c;
+      a.appendChild(dot);
+      a.appendChild(document.createTextNode(go[u][0]));
+      var arr = document.createElement('b');
+      arr.textContent = isMail ? '✉' : '↗';
+      arr.setAttribute('aria-hidden', 'true');
+      a.appendChild(arr);
+      goEl.appendChild(a);
+    }
+
+    var sumEl = document.getElementById('cardSum');
+    sumEl.innerHTML = '';
+    for (var i=0;i<n.sum.length;i++){
+      var p = document.createElement('p');
+      p.textContent = n.sum[i];
+      sumEl.appendChild(p);
+    }
+
+    var mEl = document.getElementById('cardMetrics');
+    mEl.innerHTML = '';
+    mEl.style.display = (n.m && n.m.length) ? 'grid' : 'none';
+    if (n.m){
+      for (var j=0;j<n.m.length;j++){
+        var cell = document.createElement('div');
+        cell.className = 'metric';
+        var kk = document.createElement('span'); kk.className = 'k'; kk.textContent = n.m[j][0];
+        var vv = document.createElement('span'); vv.className = 'v'; vv.textContent = n.m[j][1];
+        cell.appendChild(kk); cell.appendChild(vv);
+        mEl.appendChild(cell);
+      }
+    }
+
+    var nbEl = document.getElementById('cardNeighbors');
+    nbEl.innerHTML = '';
+    var list = n.nb.slice(0).sort(function(x, y){ return NODES[y].deg - NODES[x].deg; });
+    document.getElementById('cardLinks').textContent = list.length + '개';
+    for (var q=0;q<list.length;q++){
+      var o = NODES[list[q]];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nb';
+      var d = document.createElement('i');
+      d.style.background = o.catObj.c;
+      btn.appendChild(d);
+      btn.appendChild(document.createTextNode(o.label));
+      var u = document.createElement('u');
+      u.textContent = o.deg;
+      btn.appendChild(u);
+      (function(target){ btn.addEventListener('click', function(){ select(target); }); })(o.i);
+      nbEl.appendChild(btn);
+    }
+  }
+
+  document.getElementById('cardClose').addEventListener('click', function(){ select(null); });
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') select(null);
+  });
+
+  /* ── buttons ──────────────────────────────────────────── */
+  document.getElementById('btnRotate').addEventListener('click', function(){ setRotate(!autoRotate); });
+  document.getElementById('btnIn').addEventListener('click', function(){
+    camT.zoom = Math.min(3.4, camT.zoom * 1.28);
+  });
+  document.getElementById('btnOut').addEventListener('click', function(){
+    camT.zoom = Math.max(0.42, camT.zoom / 1.28);
+  });
+  document.getElementById('btnReset').addEventListener('click', function(){
+    camT.yaw = view0.yaw; camT.pitch = view0.pitch; camT.zoom = 1;
+    camT.fx = 0; camT.fy = 0; camT.fz = 0;
+    filter = 'all'; query = '';
+    qEl.value = ''; qWrap.classList.remove('has');
+    for (var key in chipBtns) chipBtns[key].setAttribute('aria-pressed', key === 'all' ? 'true' : 'false');
+    updateVisibility();
+    select(null);
+    setRotate(true);
+  });
+
+  var hintEl = document.getElementById('hint');
+  setTimeout(function(){ hintEl.classList.add('gone'); }, 7000);
+
+  /* ── loop ─────────────────────────────────────────────── */
+  var lastTs = 0;
+  function frame(ts){
+    var dt = lastTs ? Math.min(0.05, (ts - lastTs) / 1000) : 0.016;
+    lastTs = ts;
+    update(dt);
+    draw();
+    requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', resize);
+  window.addEventListener('orientationchange', function(){ setTimeout(resize, 220); });
+
+  updateVisibility();
+  setRotate(autoRotate);
+  update(0.016);
+  draw();
+  requestAnimationFrame(frame);
+
+  /* ── test / inspection hook ───────────────────────────── */  window.GRAPH = {
+    nodes: NODES, links: LINKS, cats: CATS,
+    cam: cam, camT: camT,
+    size: function(){ return {w: W, h: H, dpr: DPR, fit: fit, isWide: isWide}; },
+    project: function(i){ return project(NODES[i]); },
+    tick: function(times, dt){ for (var i=0;i<(times||1);i++){ update(dt||1/60); draw(); } },
+    select: select, setFilter: setFilter,
+    setQuery: function(v){ qEl.value = v; query = v; qWrap.classList.toggle('has', !!v); updateVisibility(); },
+    state: function(){
+      return {selected: selected, filter: filter, query: query, autoRotate: autoRotate, zoom: camT.zoom,
+        cardOpen: document.body.classList.contains('card-open')};
+    },
+    hit: hitTest
+  };
+})();
+</script>
+</body>
+</html>
