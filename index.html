@@ -32,6 +32,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=8">
+<style>
+/* visitor counter (footer) ---------------------------------- */
+.footer-visits{margin-top:20px;padding-top:16px;border-top:1px solid rgba(250,248,245,.10);display:flex;justify-content:center}
+.visit-stats{display:inline-flex;align-items:baseline;gap:9px;margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d97ab}
+.visit-stats[hidden]{display:none}
+.visit-stats__item{display:inline-flex;align-items:baseline;gap:8px}
+.visit-stats__num{font-family:var(--serif);font-size:16px;line-height:1;letter-spacing:.05em;color:var(--gold);font-variant-numeric:tabular-nums}
+.visit-stats__sep{color:rgba(250,248,245,.28);font-size:11px}
+@media (max-width:760px){
+  .footer-visits{margin-top:18px;padding-top:14px}
+  .visit-stats{font-size:10px;letter-spacing:.15em;gap:7px}
+  .visit-stats__num{font-size:15px}
+}
+</style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script>
   (function(){
@@ -889,8 +903,81 @@
     <a href="press.html"><span class="ko">프레스 키트</span><span class="en">Press kit</span></a>
     <a href="#top"><span class="ko">맨 위로 ↑</span><span class="en">Back to top ↑</span></a>
   </div>
+  <div class="wrap footer-visits">
+    <p class="visit-stats" id="visit-stats" hidden>
+      <span class="visit-stats__item"><span class="visit-stats__label"><span class="ko">오늘</span><span class="en">Today</span></span><span class="visit-stats__num" id="visit-today">&#8211;</span></span>
+      <span class="visit-stats__sep" aria-hidden="true">/</span>
+      <span class="visit-stats__item"><span class="visit-stats__label"><span class="ko">누적</span><span class="en">Total</span></span><span class="visit-stats__num" id="visit-total">&#8211;</span></span>
+    </p>
+  </div>
 </footer>
 
+<script>
+/* Visitor counter — footer "Today / Total".
+   Static-site counter API (abacus.jasoncameron.dev). No cookies, no personal data:
+   only an anonymous count per key. The first visit of a browser session increments
+   both counters; reloads in the same session only read them. */
+(function () {
+  var API = 'https://abacus.jasoncameron.dev/';
+  var NS = 'lee1597-github-io';
+  /* Seeded starting values the author asked for: they are added to the live API count,
+     and the daily seeding applies only to its own date (2026-12-17, KST), so every
+     later day starts again from 0 + that day's real count. */
+  var TOTAL_SEED = 3725;
+  var DAILY_SEED = { '20261217': 19 };
+  var box = document.getElementById('visit-stats');
+  if (!box) return;
+  var todayEl = document.getElementById('visit-today');
+  var totalEl = document.getElementById('visit-total');
+
+  function todayKey() {
+    var d;
+    try {
+      d = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+    } catch (e) {
+      d = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+    return 'today-' + String(d).replace(/-/g, '');
+  }
+
+  function call(key, mode) {
+    return fetch(API + mode + '/' + NS + '/' + key, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) {
+        if (!r.ok) { var e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || typeof j.value !== 'number') throw new Error('bad payload');
+        return j.value;
+      });
+  }
+
+  /* hit -> fall back to get; get -> fall back to hit only when the counter is absent (404) */
+  function count(key, mode) {
+    return call(key, mode).catch(function (err) {
+      var other = mode === 'hit' ? 'get' : (err && err.status === 404 ? 'hit' : null);
+      return other ? call(key, other) : Promise.reject(err);
+    });
+  }
+
+  var day = todayKey();
+  var seen = false;
+  try { seen = sessionStorage.getItem('jl-visit-counted') === day; } catch (e) {}
+
+  var mode = seen ? 'get' : 'hit';
+  var todaySeed = DAILY_SEED[day.replace('today-', '')] || 0;
+
+  Promise.all([count('total', mode), count(day, mode)]).then(function (v) {
+    todayEl.textContent = (todaySeed + v[1]).toLocaleString();
+    totalEl.textContent = (TOTAL_SEED + v[0]).toLocaleString();
+    box.removeAttribute('hidden');
+    if (!seen) { try { sessionStorage.setItem('jl-visit-counted', day); } catch (e) {} }
+  }).catch(function () {
+    /* API unreachable: keep the line hidden so the footer layout never breaks */
+    box.setAttribute('hidden', '');
+  });
+})();
+</script>
 <script src="main.js?v=7" defer></script>
 </body>
 </html>
