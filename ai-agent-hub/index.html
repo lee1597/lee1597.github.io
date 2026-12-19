@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#08192b">
+<title>업데이트 자료실 · AI 에이전트 종류와 사용법 (2년 업데이트판)</title>
+<meta name="description" content="『AI 에이전트 종류와 사용법 (2년 업데이트판)』 크몽 구매자 전용 무료 업데이트 자료실 — 구매코드 확인 후 최신 개정판 PDF를 내려받습니다.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308192b'/%3E%3Cpath d='M14 42V22h8l6 10 6-10h8v20h-7V32l-5 8h-4l-5-8v10z' fill='%235cc9d4'/%3E%3Ccircle cx='49' cy='42' r='4' fill='%23f2c14e'/%3E%3C/svg%3E">
+<style>
+:root{
+  --navy-950:#050f1b; --navy-900:#08192b; --navy-800:#0d2338; --navy-700:#14324b;
+  --teal:#5cc9d4; --teal-deep:#0e7f8c; --teal-soft:#e7f6f8; --gold:#f2c14e; --gold-deep:#a8730a;
+  --ink:#14212d; --muted:#5b6c7c; --line:#dde6ee; --bg:#f3f6fa; --card:#ffffff;
+  --ok:#0d7459; --ok-soft:#e6f5ef; --warn:#9a5b06; --warn-soft:#fdf3e2; --err:#a6251d; --err-soft:#fdecea;
+  --radius:16px; --shadow:0 1px 2px rgba(8,25,43,.05),0 10px 28px rgba(8,25,43,.07);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;font-size:16px;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--teal-deep)}
+.wrap{width:min(920px,100%);margin:0 auto;padding:0 20px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ── 상단 고지 띠 ───────────────────────────── */
+.ribbon{background:var(--navy-950);color:#c7d8e6;font-size:13px;line-height:1.55}
+.ribbon .wrap{display:flex;gap:8px;align-items:flex-start;padding-top:9px;padding-bottom:9px}
+.ribbon svg{flex:none;margin-top:2px}
+.ribbon strong{color:#fff;font-weight:600}
+
+/* ── 히어로 ────────────────────────────────── */
+.hero{position:relative;overflow:hidden;color:#eaf3f9;
+  background:
+    radial-gradient(900px 420px at 88% 8%,rgba(92,201,212,.20),transparent 62%),
+    radial-gradient(700px 380px at 4% 100%,rgba(242,193,78,.12),transparent 60%),
+    linear-gradient(160deg,#0a1e33 0%,#08192b 55%,#06121f 100%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 85%);-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.9),transparent 85%)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 228px;gap:36px;align-items:center;padding-top:46px;padding-bottom:46px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--gold)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold)}
+.hero h1{margin:0;font-size:clamp(28px,5.2vw,42px);line-height:1.22;font-weight:800;letter-spacing:-.02em;color:#fff}
+.hero h1 .sub{display:block;margin-top:6px;font-size:.52em;font-weight:700;letter-spacing:0;color:var(--teal)}
+.hero .lead{margin:16px 0 22px;max-width:33em;font-size:16.5px;color:#c3d5e4}
+.hero .lead strong{color:#fff;font-weight:700}
+.verbar{display:flex;flex-wrap:wrap;gap:8px}
+.vchip{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid rgba(255,255,255,.18);color:#dce9f3;background:rgba(255,255,255,.05)}
+.vchip.primary{background:var(--gold);border-color:var(--gold);color:#2a1e05}
+.vchip.primary b{font-weight:800}
+.vchip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px rgba(13,116,89,.25)}
+.vchip.primary .dot{background:#1c6b3f;box-shadow:0 0 0 3px rgba(28,107,63,.22)}
+.cover{margin:0;justify-self:end}
+.cover img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 6px rgba(255,255,255,.04)}
+
+/* ── 카드 공통 ──────────────────────────────── */
+main{padding:26px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 26px 24px;margin:0 0 20px}
+.card h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:20px;line-height:1.35;letter-spacing:-.01em}
+.card h2 .num{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:8px;background:var(--navy-900);color:var(--gold);font-size:14px;font-weight:800}
+.card .desc{margin:0 0 18px;color:var(--muted);font-size:14.5px}
+.card h3{margin:24px 0 8px;font-size:16px}
+
+/* ── 게이트 ────────────────────────────────── */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;list-style:none;margin:14px 0 22px;padding:0}
+.steps li{position:relative;padding:14px 14px 14px 15px;border-radius:12px;background:var(--teal-soft);border:1px solid #c7e8ec}
+.steps .k{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--teal-deep);margin-bottom:3px}
+.steps .t{display:block;font-size:15px;font-weight:700;line-height:1.4}
+.steps .d{display:block;margin-top:4px;font-size:13px;color:#3f5b63;line-height:1.5}
+form.gate{margin:0}
+.field-label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}
+.field-row{display:flex;gap:10px}
+.input{flex:1 1 auto;min-width:0;height:52px;padding:0 16px;border-radius:12px;border:1.5px solid #c8d5e0;background:#fbfdff;font-size:18px;font-weight:700;letter-spacing:.06em;color:var(--ink);font-family:var(--mono);text-transform:uppercase}
+.input::placeholder{color:#9db0c1;font-weight:600;letter-spacing:.04em}
+.input:focus{outline:3px solid rgba(92,201,212,.45);border-color:var(--teal-deep);background:#fff}
+.input.err{border-color:var(--err);background:var(--err-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding:0 22px;border:0;border-radius:12px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .08s ease,box-shadow .15s ease,background .15s ease}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--navy-900);color:#fff;box-shadow:0 6px 16px rgba(8,25,43,.22)}
+.btn.primary:hover{background:var(--navy-700)}
+.btn.teal{background:var(--teal-deep);color:#fff}
+.btn.teal:hover{background:#0a6975}
+.btn.ghost{background:#fff;border:1.5px solid #c8d5e0;color:var(--ink)}
+.btn.ghost:hover{border-color:var(--teal-deep);color:var(--teal-deep)}
+.btn:focus-visible,.input:focus-visible,summary:focus-visible{outline:3px solid rgba(92,201,212,.6);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.hint{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+.hint code{font-family:var(--mono);font-size:13px;background:#eef3f8;border:1px solid var(--line);border-radius:5px;padding:1px 6px;color:#24405a}
+
+.result{margin-top:18px}
+.result:empty{display:none}
+.result .box{border-radius:14px;padding:18px 18px 16px;border:1px solid var(--line);background:#f8fbfd;animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.result .box.ok{background:var(--ok-soft);border-color:#b9e0d2}
+.result .box.warn{background:var(--warn-soft);border-color:#efd3a8}
+.result .box.err{background:var(--err-soft);border-color:#f1c1bc}
+.result .head{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16.5px;font-weight:800}
+.result .box.ok .head{color:var(--ok)}
+.result .box.warn .head{color:var(--warn)}
+.result .box.err .head{color:var(--err)}
+.result .head .ic{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:14px;font-weight:800;color:#fff}
+.result .box.ok .ic{background:var(--ok)}
+.result .box.warn .ic{background:var(--warn)}
+.result .box.err .ic{background:var(--err)}
+.result p{margin:0;font-size:14.5px;color:#2b3d4d}
+.result p+p{margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+.kv div{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.72);border:1px solid rgba(13,116,89,.16)}
+.kv dt{margin:0;font-size:12.5px;font-weight:600;color:#466257}
+.kv dd{margin:2px 0 0;font-size:15.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.kv dd small{font-weight:600;color:var(--muted);font-size:12.5px}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.pw{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;padding:11px 13px;border-radius:10px;background:#fff;border:1px dashed #9fcfd6;font-size:14px;color:#22404a}
+.pw b{font-size:13px;color:var(--muted);font-weight:600}
+.pw code{font-family:var(--mono);font-size:15px;font-weight:800;letter-spacing:.04em;color:var(--navy-900);background:var(--teal-soft);padding:2px 8px;border-radius:6px}
+.fine{margin:12px 0 0;font-size:13px;color:var(--muted);line-height:1.55}
+.demo-note{margin-top:16px;padding:13px 15px;border-radius:12px;background:#f1f5fb;border:1px dashed #b9c9dd;font-size:13.5px;color:#3a4f66}
+.demo-note b{color:var(--navy-900)}
+.demo-note ul{margin:6px 0 0;padding-left:18px}
+.demo-note code{font-family:var(--mono);font-size:13px;font-weight:700;background:#fff;border:1px solid var(--line);padding:1px 6px;border-radius:5px;cursor:pointer}
+.demo-note .tag{display:inline-block;margin-bottom:4px;padding:1px 8px;border-radius:999px;background:#d9e6fb;color:#1c4c8a;font-size:12px;font-weight:700;letter-spacing:.02em}
+.demo-note .tier{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--teal-soft);color:var(--teal-deep);font-size:11.5px;font-weight:700}
+
+/* ── Deluxe/Premium 추가 자료 ───────────────── */
+.extra-box{margin-top:14px;padding:14px 16px 12px;border-radius:12px;background:#fff;border:1px solid #c7e8ec}
+.extra-box .extra-title{font-size:13.5px;font-weight:800;color:var(--navy-900);margin-bottom:7px;letter-spacing:-.01em}
+.extra-box ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.extra-box li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.8px;color:#2b3d4d}
+.extra-box a.dl{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:8px;background:var(--teal-soft);color:var(--teal-deep);font-weight:700;text-decoration:none;border:1px solid #c7e8ec;font-size:13px}
+.extra-box a.dl:hover{background:#d8f0f3}
+.extra-box .sz{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.extra-box code{font-family:var(--mono);font-size:12px;color:#4b6175;background:#f4f8fb;border:1px solid var(--line);padding:0 4px;border-radius:4px}
+.extra-box .fine{margin-top:8px}
+
+/* ── 표 ────────────────────────────────────── */
+.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+th,td{padding:11px 14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:#f4f8fb;font-size:12.5px;letter-spacing:.02em;color:#4b6175;font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.ver{font-family:var(--mono);font-weight:800;white-space:nowrap;color:var(--navy-900)}
+td.date{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{background:#f2fbfa}
+.tag-now{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:var(--teal-deep);color:#fff;font-size:11.5px;font-weight:700;vertical-align:1px}
+tr.next td{color:#5b6c7c}
+.roadmap{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:#f6f9fc;border:1px solid var(--line);font-size:14px;color:#33485c}
+.roadmap b{color:var(--ink)}
+.roadmap ul{margin:6px 0 0;padding-left:18px}
+.roadmap li{margin:2px 0}
+
+/* ── 다운로드 안내 ──────────────────────────── */
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.info-grid article{padding:15px 16px;border-radius:12px;border:1px solid var(--line);background:#fbfdff}
+.info-grid h3{margin:0 0 5px;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.info-grid h3 .ico{flex:none;width:26px;height:26px;border-radius:8px;display:inline-grid;place-items:center;background:var(--teal-soft);color:var(--teal-deep);font-size:13px;font-weight:800}
+.info-grid p{margin:0;font-size:13.8px;color:#41586c;line-height:1.6}
+.info-grid code{font-family:var(--mono);font-size:12.5px;background:#eef3f8;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:#24405a}
+
+/* ── FAQ ───────────────────────────────────── */
+details.faq{border:1px solid var(--line);border-radius:12px;background:#fbfdff;margin:10px 0 0;overflow:hidden}
+details.faq summary{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;font-weight:700;font-size:15px;list-style:none;color:var(--ink)}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary .q{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--navy-900);color:var(--gold);font-size:12.5px;font-weight:800}
+details.faq summary .chev{margin-left:auto;flex:none;transition:transform .15s ease;color:var(--muted)}
+details.faq[open] summary .chev{transform:rotate(180deg)}
+details.faq .a{padding:0 16px 15px 50px;font-size:14.5px;color:#394e61;line-height:1.68}
+details.faq .a p{margin:0}
+details.faq .a p+p{margin-top:6px}
+details.faq[open]{background:#fff;box-shadow:0 4px 14px rgba(8,25,43,.06)}
+
+/* ── 바닥 ──────────────────────────────────── */
+.notice{margin:24px 0 0;padding:18px 20px;border-radius:var(--radius);background:var(--navy-900);color:#c9daea;font-size:13.8px;line-height:1.65}
+.notice strong{color:#fff}
+.notice .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center}
+.notice .qr{display:flex;align-items:center;gap:10px;padding:8px 12px 8px 8px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.notice .qr img{display:block;width:74px;height:74px;border-radius:6px;background:#fff;padding:4px}
+.notice .qr span{font-size:12px;line-height:1.5;color:#a9c0d4}
+.notice .qr code{display:block;font-family:var(--mono);font-size:12px;color:#fff;word-break:break-all}
+footer{padding:18px 0 44px;color:var(--muted);font-size:12.8px;line-height:1.7}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer a{color:var(--muted)}
+.backtop{color:var(--teal-deep);text-decoration:none;font-weight:600}
+
+/* ── 반응형 ────────────────────────────────── */
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .hero .wrap{grid-template-columns:1fr;gap:22px;padding-top:30px;padding-bottom:30px}
+  .cover{justify-self:start;width:150px;order:-1}
+  .hero .lead{margin:12px 0 16px;font-size:15.5px}
+  .card{padding:20px 17px 18px;border-radius:14px}
+  .steps{grid-template-columns:1fr;gap:8px}
+  .steps li{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:baseline;padding:11px 13px}
+  .steps .k{grid-row:1 / span 2;align-self:center}
+  .field-row{flex-direction:column}
+  .btn{width:100%;height:50px}
+  .kv,.info-grid{grid-template-columns:1fr}
+  .notice .row{grid-template-columns:1fr}
+  .notice .qr{justify-self:start}
+  details.faq .a{padding-left:16px}
+  .card h2{font-size:18.5px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <div class="wrap">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    <span><strong>크몽 구매자 전용 무료 업데이트 자료실</strong>입니다. 결제·환불·상담은 크몽 내에서만 진행하며, 이 페이지에서는 어떤 결제도 받지 않습니다.</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">AI AGENT FIELD GUIDE · 2년 업데이트판</p>
+      <h1>AI 에이전트 종류와 사용법<span class="sub">2년 업데이트판 · 업데이트 자료실</span></h1>
+      <p class="lead">이 책은 <strong>구매일로부터 2년 동안 자랍니다.</strong> 크몽 메시지로 받으신 <strong>구매코드</strong>를 확인하고, 최신 개정판 PDF를 내려받으세요.</p>
+      <div class="verbar">
+        <span class="vchip primary"><span class="dot"></span>최신 버전 <b>v1.0</b> (2026.12)</span>
+        <span class="vchip">최초 발행 2026.12</span>
+        <span class="vchip">이용 기간 구매일 + 24개월</span>
+      </div>
+    </div>
+    <figure class="cover">
+      <img src="assets/cover_A_thumb.jpg" width="520" height="735" alt="『AI 에이전트 종류와 사용법 (2년 업데이트판)』 표지">
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ① 구매코드 게이트 -->
+  <section class="card" id="gate" aria-labelledby="gate-title">
+    <h2 id="gate-title"><span class="num">1</span>구매코드 확인 · 최신 개정판 다운로드</h2>
+    <p class="desc">크몽 ‘작업물 발송’ 메시지에 적힌 구매코드를 입력해 주세요. 2년 기한은 구매일로부터 24개월이며, 만료일은 대장에서 자동으로 판정합니다.</p>
+
+    <ol class="steps">
+      <li><span class="k">STEP 1</span><span class="t">구매코드 입력</span><span class="d">크몽 ‘작업물 발송’ 메시지의 <code>AIAG-□□□□-□□□□</code></span></li>
+      <li><span class="k">STEP 2</span><span class="t">만료일 확인</span><span class="d">구매일 + 24개월, 만료일 당일 24시까지 이용</span></li>
+      <li><span class="k">STEP 3</span><span class="t">최신 개정판 다운로드</span><span class="d">월별 PDF 암호로 열람 (암호는 매월 크몽 메시지로 안내)</span></li>
+    </ol>
+
+    <form class="gate" id="code-form" novalidate autocomplete="off">
+      <label class="field-label" for="code">구매코드</label>
+      <div class="field-row">
+        <input class="input" id="code" name="code" type="text" inputmode="latin" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" maxlength="14" placeholder="AIAG-XXXX-XXXX" aria-describedby="code-hint">
+        <button class="btn primary" id="submit-btn" type="submit">구매코드 확인</button>
+      </div>
+      <p class="hint" id="code-hint">구매코드는 <code>AIAG-□□□□-□□□□</code> 형식 12자리입니다. 대소문자·하이픈은 자동으로 맞춰집니다.</p>
+    </form>
+
+    <div class="result" id="result" aria-live="polite"></div>
+
+    <div class="demo-note" id="pending-note" hidden>
+      <span class="tag">준비 중</span><br>
+      구매코드 확인 서버를 연결하는 준비 기간입니다. 곧 열립니다. 그동안 문의와 파일 수령은 <b>크몽 구매자 메시지</b>로 안내합니다.
+    </div>
+
+  </section>
+
+  <!-- ② 버전 · 변경 이력 -->
+  <section class="card" id="changelog" aria-labelledby="log-title">
+    <h2 id="log-title"><span class="num">2</span>버전 · 변경 이력</h2>
+    <p class="desc">변경 이력은 누구나 볼 수 있습니다. 다운로드만 구매코드가 필요합니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th scope="col">버전</th><th scope="col">발행</th><th scope="col">주요 변경</th><th scope="col">분량</th></tr>
+        </thead>
+        <tbody>
+          <tr class="now">
+            <td class="ver">v1.0<span class="tag-now">현재</span></td>
+            <td class="date">2026.12</td>
+            <td>초판 — 여는 면 · 프롤로그 · Part 1~4(1~21장) · 부록 A~E. 표지 포함 127쪽</td>
+            <td class="date">127쪽</td>
+          </tr>
+          <tr class="next">
+            <td class="ver">v1.1</td>
+            <td class="date">2027.01</td>
+            <td>신년 신규 모델·요금 총정리, 에이전트 빌더 입문 <em>(예정)</em></td>
+            <td class="date">—</td>
+          </tr>
+          <tr class="next">
+            <td class="ver">v1.2</td>
+            <td class="date">2027.02</td>
+            <td>음성 비서·전화 대행 에이전트 최신 동향 <em>(예정)</em></td>
+            <td class="date">—</td>
+          </tr>
+          <tr class="next">
+            <td class="ver">v1.3</td>
+            <td class="date">2027.03</td>
+            <td>Q1 분기 합본 — 비서형 앱 비교표 전면 갱신 <em>(예정)</em></td>
+            <td class="date">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="roadmap">
+      <b>2년 업데이트 로드맵 (2026.12 ~ 2028.12)</b> — 매월 1일 정식 개정판 <b>v1.1 ~ v1.24</b>, 1년차 최종판 v1.12(2027.12), 2년차 최종판 v1.24(2028.12), 차기판 v2.0(2029.01).
+      <ul>
+        <li>3·6·9·12월은 <b>분기 합본</b>으로 목차·색인·비교표를 크게 손봅니다.</li>
+        <li>버전 표기는 <code>v1.x (YYYY.MM)</code> — 모든 페이지 바닥과 파일 이름에 같게 적힙니다.</li>
+        <li>판매 개시월이 달라지면 같은 간격으로 연월만 옮겨 적습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ③ 다운로드 안내 -->
+  <section class="card" id="download-info" aria-labelledby="dl-title">
+    <h2 id="dl-title"><span class="num">3</span>다운로드 안내</h2>
+    <p class="desc">구매코드 확인을 통과하면 이번 달 최신 개정판 PDF 링크가 나타납니다.</p>
+    <div class="info-grid">
+      <article>
+        <h3><span class="ico">A</span>파일 이름</h3>
+        <p><code>AI에이전트_가이드_v1.x_YYYY-MM.pdf</code><br>버전과 발행 연월이 파일 이름에 그대로 들어갑니다. 받은 파일은 같은 이름으로 보관해 주세요.</p>
+      </article>
+      <article>
+        <h3><span class="ico">B</span>월별 PDF 암호</h3>
+        <p>PDF에는 매월 바뀌는 공통 암호가 걸립니다. 암호는 <b>매월 1일 개정 때 바뀌며</b>, 게이트 통과 화면과 <b>크몽 구매자 메시지</b>로 안내합니다. 책 안에는 싣지 않습니다.</p>
+      </article>
+      <article>
+        <h3><span class="ico">C</span>이용 기간</h3>
+        <p>구매일로부터 <b>24개월</b>(만료일 당일 24시까지)입니다. 만료 후에는 <b>받으신 PDF를 계속 소장·열람</b>하실 수 있고, 새 개정판 다운로드만 차단됩니다.</p>
+      </article>
+      <article>
+        <h3><span class="ico">D</span>워터마크 · 이용 규칙</h3>
+        <p>모든 페이지 하단에 <code>크몽 구매자 전용 · 무단 배포 금지</code>가 들어갑니다. 구매자 본인 열람용으로만 사용해 주세요.</p>
+      </article>
+      <article>
+        <h3><span class="ico">E</span>Deluxe · Premium 추가 자료</h3>
+        <p>구매 등급에 따라 추가 파일이 열립니다. <b>Deluxe</b>: 별책 2종(<code>프롬프트_50선_별책_v1.0.pdf</code> · <code>체크리스트_모음_별책_v1.0.pdf</code>). <b>Premium</b>: 별책 2종 + <code>AI에이전트_Premium_템플릿_키트_v1.0.zip</code>(프롬프트 모음집·템플릿 시트 6종·워크플로우 YAML/JSON·1:1 셋업 안내) + 사용안내 PDF.</p>
+      </article>
+    </div>
+    <p class="fine">※ 개정판 PDF는 비공개 저장소에 보관되며, 구매코드 확인을 통과한 경우에만 일시 링크가 발급됩니다. 이 페이지 주소(QR)는 바뀌지 않습니다.</p>
+  </section>
+
+  <!-- ④ FAQ -->
+  <section class="card" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title"><span class="num">4</span>자주 묻는 질문</h2>
+
+    <details class="faq" open>
+      <summary><span class="q">Q</span>구매코드를 잃어버렸어요.<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>크몽 거래 내역의 <b>메시지(대화방)</b>으로 문의해 주세요. 주문을 확인한 뒤 새 구매코드를 재발급해 드립니다. (재발급 시 기존 코드는 무효가 됩니다.)</p></div>
+    </details>
+    <details class="faq">
+      <summary><span class="q">Q</span>만료된 코드인데, 받은 PDF는 계속 볼 수 있나요?<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>네. 이미 받으신 PDF는 만료 후에도 계속 소장·열람하실 수 있습니다. 만료일(구매일 + 24개월)이 지나면 자료실의 <b>새 개정판 다운로드만</b> 차단됩니다. 이후 개정판은 크몽의 ‘업데이트 갱신권’으로 연장하실 수 있습니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary><span class="q">Q</span>PDF 암호가 맞지 않아요.<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>암호는 매월 1일 개정 때 바뀝니다. 가장 최근에 크몽 메시지로 안내받은 <b>이번 달 암호</b>를 확인해 주세요. 게이트를 통과한 화면에도 같은 암호가 표시됩니다. 계속 열리지 않으면 크몽 메시지로 알려 주세요.</p></div>
+    </details>
+    <details class="faq">
+      <summary><span class="q">Q</span>업데이트는 얼마나 자주, 어떻게 받나요?<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>매월 1일 정식 개정판(v1.1 ~ v1.24)이 나오고, 3·6·9·12월에는 분기 합본이 나옵니다. 개정판이 올라오면 이 자료실의 최신 버전과 변경 이력이 먼저 바뀌고, 크몽 구매자 대화방으로 새 버전과 이번 달 PDF 암호를 안내합니다.</p></div>
+    </details>
+    <details class="faq">
+      <summary><span class="q">Q</span>환불·결제·영수증 문의는 어디로 하나요?<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>모든 결제·정산·환불·상담은 <b>크몽에서만</b> 진행합니다. 이 페이지는 결제 기능이 없으며, 크몽 밖에서 결제를 유도하지 않습니다. 크몽 거래 내역의 메시지로 문의해 주세요.</p></div>
+    </details>
+    <details class="faq">
+      <summary><span class="q">Q</span>이 페이지에서 따로 돈을 내나요?<span class="chev" aria-hidden="true">▾</span></summary>
+      <div class="a"><p>아니요. 이 페이지는 크몽에서 이 전자책을 구매하신 분들께 <b>무료로 드리는 부가 자료실</b>입니다. 업데이트에는 추가 결제가 없습니다.</p></div>
+    </details>
+  </section>
+
+  <div class="notice">
+    <div class="row">
+      <div>
+        <strong>본 페이지는 크몽에서 본 전자책을 구매하신 분을 위한 무료 업데이트 자료실입니다.</strong><br>
+        결제·환불·상담은 크몽 내에서만 진행하며, 이 페이지는 어떤 결제도 받지 않습니다. 크몽 외 경로로 받은 파일은 업데이트 대상이 아닙니다. 2년 경과 후에는 최종 버전을 계속 소장하실 수 있고, 이후 개정판은 크몽의 갱신권으로 이용하실 수 있습니다.
+      </div>
+      <div class="qr">
+        <img src="assets/qr_ai_agent_hub.png" width="74" height="74" alt="업데이트 자료실 QR 코드">
+        <span>휴대폰으로 열기<code>lee1597.github.io/<br>ai-agent-hub</code></span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 이영재 (Jay Lee). All rights reserved.</span>
+      <span>AI 에이전트 종류와 사용법 (2년 업데이트판) v1.0 (2026.12) · <a class="backtop" href="#gate">구매코드 입력으로 ↑</a></span>
+    </div>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   업데이트 자료실 — 구매코드 게이트 (정적 페이지)
+   ---------------------------------------------------------------------
+   · 배포 시 HUB.endpoint 에 Google Apps Script 웹앱 URL을 넣으면
+     실제 구매자 대장(Google Sheets)과 대조합니다.
+     요청  : POST endpoint  {code:"AIAG-XXXX-XXXX"}
+     응답  : {ok:true, valid:true, expires:"YYYY-MM-DD", purchased:"YYYY-MM-DD",
+              tier:"standard"|"deluxe"|"premium", downloadUrl:"https://...", monthlyPassword:"AGENT-YYYY-MM",
+              version:"v1.0", label:"v1.0 (2026.12)",
+              extras: { deluxe: [{label,file,url,size}], premium: [{label,file,url,size}] }  // 선택
+            }
+             {ok:true, valid:false, reason:"unknown" | "expired", expires:"..."}
+   · endpoint 가 비어 있으면 로컬 시험 모드(아래 DEMO_CODES)로 동작합니다.
+   · 이 파일에는 실제 구매코드·개인정보를 넣지 않습니다.
+   ===================================================================== */
+const HUB = {
+  endpoint: "",   // 배포본: Google Apps Script 웹앱 URL 연결 전
+  demoEnabled: false,  // 배포본: 시험 코드 비활성 · 서버 연결 전까지 '준비 중' 상태
+  latest: { version: "v1.0", label: "v1.0 (2026.12)", file: "AI에이전트_가이드_v1.0_2026-12.pdf" },
+  demo: { downloadUrl: "", monthlyPassword: "", codes: {}, extras: { deluxe: [], premium: [] } }
+};
+
+(function () {
+  const form = document.getElementById("code-form");
+  const input = document.getElementById("code");
+  const btn = document.getElementById("submit-btn");
+  const result = document.getElementById("result");
+  const demoNote = document.getElementById("demo-note");
+  const pendingNote = document.getElementById("pending-note");
+  const CODE_RE = /^AIAG-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+  const STORE_KEY = "aiag-hub-last-code";
+  const isDemo = !HUB.endpoint && HUB.demoEnabled !== false;
+  const isPending = !HUB.endpoint && HUB.demoEnabled === false;
+
+  if (isDemo && demoNote) demoNote.hidden = false;
+  if (isPending && pendingNote) pendingNote.hidden = false;
+
+  /* 입력값 정리: 영문·숫자만 남기고 대문자, 4-4-4 하이픈 자동 삽입 */
+  function formatCode(raw) {
+    let s = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (s.length > 12) s = s.slice(0, 12);
+    const parts = [];
+    if (s.length > 0) parts.push(s.slice(0, 4));
+    if (s.length > 4) parts.push(s.slice(4, 8));
+    if (s.length > 8) parts.push(s.slice(8, 12));
+    return parts.join("-");
+  }
+
+  input.addEventListener("input", function () {
+    const pos = input.selectionStart === input.value.length;
+    input.value = formatCode(input.value);
+    input.classList.remove("err");
+    if (pos) input.setSelectionRange(input.value.length, input.value.length);
+  });
+
+  /* 시험용 코드 클릭 → 입력창 채우기 */
+  if (demoNote) demoNote.querySelectorAll("code[data-fill]").forEach(function (el) {
+    el.title = "눌러서 입력";
+    el.addEventListener("click", function () {
+      input.value = el.dataset.fill;
+      input.focus();
+      result.innerHTML = "";
+    });
+  });
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function parseDate(ymd) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || ""));
+    if (!m) return null;
+    return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  function fmtDate(d) {
+    if (!d) return "-";
+    const wd = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+    return d.getFullYear() + "년 " + String(d.getMonth() + 1).padStart(2, "0") + "월 " + String(d.getDate()).padStart(2, "0") + "일 (" + wd + ")";
+  }
+  function daysLeft(expiryDate) {
+    // 오늘(날짜) 기준 만료일까지 남은 일수 — 만료일 당일은 0 이고 그날 24:00까지 유효
+    const now = new Date();
+    const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const e0 = new Date(expiryDate.getFullYear(), expiryDate.getMonth(), expiryDate.getDate());
+    return Math.round((e0.getTime() - t0.getTime()) / 86400000);
+  }
+
+  function show(state, html) {
+    result.innerHTML = '<div class="box ' + state + '">' + html + "</div>";
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function showError(msg) {
+    show("err", '<p class="head"><span class="ic">!</span>확인할 수 없습니다</p><p>' + msg + "</p>");
+  }
+
+  function verify(code) {
+    if (isPending) return Promise.resolve({ valid: false, reason: "pending" });
+    if (isDemo) {
+      const rec = HUB.demo.codes[code];
+      if (!rec) return Promise.resolve({ valid: false, reason: "unknown" });
+      const exp = parseDate(rec.expires);
+      if (!exp) return Promise.resolve({ valid: false, reason: "unknown" });
+      const left = daysLeft(exp);
+      if (left < 0) return Promise.resolve({ valid: false, reason: "expired", expires: rec.expires });
+      return Promise.resolve({
+        valid: true, purchased: rec.purchased, expires: rec.expires, tier: rec.tier || "standard",
+        downloadUrl: HUB.demo.downloadUrl, monthlyPassword: HUB.demo.monthlyPassword,
+        version: HUB.latest.version, label: HUB.latest.label, file: HUB.latest.file, demo: true
+      });
+    }
+    return fetch(HUB.endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ code: code })
+    }).then(function (r) { return r.json(); });
+  }
+
+  const TIER_LABEL = { standard: "Standard", deluxe: "Deluxe", premium: "Premium" };
+
+  function extrasHtml(tier, res) {
+    const extras = (res && res.extras) ? res.extras : (res && res.demo ? HUB.demo.extras : null);
+    if (!extras) return "";
+    function listHtml(arr) {
+      return "<ul>" + (arr || []).map(function (x) {
+        const href = esc(x.url || x.downloadUrl || "#");
+        const file = esc(x.file || "");
+        const label = esc(x.label || x.file || "자료");
+        return '<li><a class="dl" href="' + href + '" download="' + file + '">↓ ' + label + "</a>" +
+          (x.size ? '<span class="sz">' + esc(x.size) + "</span>" : "") +
+          (file ? '<span class="sz"><code>' + file + "</code></span>" : "") + "</li>";
+      }).join("") + "</ul>";
+    }
+    let html = "";
+    if (tier === "deluxe" || tier === "premium") {
+      html += '<div class="extra-box"><div class="extra-title">Deluxe 추가 자료 — 별책 2종</div>' +
+        listHtml(extras.deluxe) + '</div>';
+    }
+    if (tier === "premium") {
+      html += '<div class="extra-box"><div class="extra-title">Premium 추가 자료 — 실전 템플릿 키트</div>' +
+        listHtml(extras.premium) +
+        '<p class="fine">1:1 셋업 30분은 크몽 메시지로 희망하시는 날짜·시간대(2~3개)를 보내 주시면 예약해 드립니다. 추가 결제는 없습니다.</p></div>';
+    }
+    return html;
+  }
+
+  function renderSuccess(res) {
+    const exp = parseDate(res.expires);
+    const pur = parseDate(res.purchased);
+    const left = daysLeft(exp);
+    const ver = esc(res.version || HUB.latest.version);
+    const label = esc(res.label || HUB.latest.label);
+    const file = esc(res.file || HUB.latest.file);
+    const url = esc(res.downloadUrl || "#");
+    const pw = res.monthlyPassword ? esc(res.monthlyPassword) : "";
+    const tier = TIER_LABEL[res.tier] ? res.tier : "standard";
+    const tierLabel = TIER_LABEL[tier];
+    show("ok",
+      '<p class="head"><span class="ic">✓</span>구매 확인 완료 — ' + tierLabel + ' 자료를 내려받을 수 있습니다</p>' +
+      '<dl class="kv">' +
+        '<div><dt>구매코드</dt><dd>' + esc(input.value) + "</dd></div>" +
+        '<div><dt>구매 등급</dt><dd>' + tierLabel + "</dd></div>" +
+        '<div><dt>최신 버전</dt><dd>' + ver + " <small>" + label.replace(ver, "").trim() + "</small></dd></div>" +
+        '<div><dt>구매일</dt><dd>' + fmtDate(pur) + "</dd></div>" +
+        '<div><dt>만료일 (구매일 + 24개월)</dt><dd>' + fmtDate(exp) + " <small>· D-" + left + "</small></dd></div>" +
+      "</dl>" +
+      '<div class="dl-row">' +
+        '<a class="btn teal" href="' + url + '" download="' + file + '" id="dl-link">최신 개정판 PDF 내려받기 (' + ver + ")</a>" +
+        '<span class="fine" style="margin:0">파일 이름: <code>' + file + "</code>" + (res.demo ? " · 로컬 시험용 링크" : "") + "</span>" +
+      "</div>" +
+      (pw
+        ? '<div class="pw"><b>이번 달 PDF 암호</b> <code>' + pw + '</code><span>— 매월 1일 바뀌며 크몽 메시지로도 안내합니다.</span></div>'
+        : '<p class="fine">이번 달 PDF 암호는 크몽 구매자 메시지로 안내합니다. (매월 1일 변경)</p>') +
+      extrasHtml(tier, res) +
+      '<p class="fine">만료일 당일 24시까지 새 개정판을 내려받으실 수 있습니다. 만료 후에도 받으신 PDF는 계속 소장·열람하실 수 있습니다.</p>'
+    );
+  }
+
+  function renderExpired(res) {
+    const exp = parseDate(res.expires);
+    show("warn",
+      '<p class="head"><span class="ic">!</span>2년 업데이트 기간이 만료된 구매코드입니다</p>' +
+      "<p>만료일: <b>" + fmtDate(exp) + "</b> (구매일 + 24개월)</p>" +
+      "<p>이미 받으신 PDF는 계속 소장·열람하실 수 있습니다. 새 개정판은 크몽의 <b>‘업데이트 갱신권’</b>으로 24개월을 연장하신 뒤 다시 내려받으실 수 있습니다. 문의는 크몽 메시지로 해 주세요.</p>"
+    );
+  }
+
+  function renderUnknown() {
+    showError("등록되지 않은 구매코드입니다. 크몽 ‘작업물 발송’ 메시지에 적힌 코드를 다시 확인해 주세요. 계속 확인되지 않으면 <b>크몽 메시지</b>로 문의해 주세요.");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const code = formatCode(input.value);
+    input.value = code;
+    result.innerHTML = "";
+    if (!CODE_RE.test(code)) {
+      input.classList.add("err");
+      input.focus();
+      showError("구매코드 형식이 올바르지 않습니다. <code>AIAG-□□□□-□□□□</code> 형식(<b>AIAG-XXXX-XXXX</b>)으로 입력해 주세요.");
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "확인 중…";
+    Promise.resolve()
+      .then(function () { return verify(code); })
+      .then(function (res) {
+        if (!res) { renderUnknown(); return; }
+        if (res.valid === true || res.ok === true && res.valid !== false) {
+          if (!res.expires) { renderUnknown(); return; }
+          const exp = parseDate(res.expires);
+          if (exp && daysLeft(exp) < 0) { renderExpired(res); return; }
+          try { sessionStorage.setItem(STORE_KEY, code); } catch (err) {}
+          renderSuccess(res);
+        } else if (res.reason === "expired") {
+          renderExpired(res);
+        } else if (res.reason === "pending") {
+          show("warn", '<p class="head"><span class="ic">i</span>구매코드 확인 서버를 준비 중입니다</p><p>지금은 자료실 구매코드 확인 서버를 연결하는 중이라 코드를 확인할 수 없습니다. 곧 열립니다. 그동안 받으신 파일과 이번 달 PDF 암호는 <b>크몽 구매자 메시지</b>로 안내합니다.</p>');
+        } else {
+          try { sessionStorage.removeItem(STORE_KEY); } catch (err) {}
+          renderUnknown();
+        }
+      })
+      .catch(function () {
+        showError("지금 확인이 되지 않습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 <b>크몽 메시지</b>로 문의해 주세요.");
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = "구매코드 확인";
+      });
+  });
+
+  /* 새로고침해도 방금 확인한 코드 유지 */
+  try {
+    const last = sessionStorage.getItem(STORE_KEY);
+    if (last && CODE_RE.test(last)) {
+      input.value = last;
+      btn.disabled = true;
+      btn.textContent = "확인 중…";
+      verify(last).then(function (res) {
+        if (res && res.valid && res.expires && daysLeft(parseDate(res.expires)) >= 0) renderSuccess(res);
+      }).catch(function () {}).finally(function () {
+        btn.disabled = false;
+        btn.textContent = "구매코드 확인";
+      });
+    }
+  } catch (err) {}
+})();
+</script>
+</body>
+</html>

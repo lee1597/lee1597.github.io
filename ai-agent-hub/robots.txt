@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# 크몽 구매자 전용 업데이트 자료실 — 검색 노출 차단 (noindex)
