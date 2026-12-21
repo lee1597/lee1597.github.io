@@ -405,11 +405,13 @@ footer a{color:var(--muted)}
               extras: { deluxe: [{label,file,url,size}], premium: [{label,file,url,size}] }  // 선택
             }
              {ok:true, valid:false, reason:"unknown" | "expired", expires:"..."}
+             {ok:false, valid:false, reason:"server"}  // 서버 설정 오류·장애 (코드 문제 아님)
+   · 요청은 20초 제한, 응답이 JSON 이 아니면 실패로 처리하고, 다운로드 링크는 https만 엽니다.
    · endpoint 가 비어 있으면 로컬 시험 모드(아래 DEMO_CODES)로 동작합니다.
    · 이 파일에는 실제 구매코드·개인정보를 넣지 않습니다.
    ===================================================================== */
 const HUB = {
-  endpoint: "",   // 배포본: Google Apps Script 웹앱 URL 연결 전
+  endpoint: "https://script.google.com/macros/s/AKfycbwm7N5ngRxpzGXQe3bHsYDuhmiY8rKYIA0PwIVmziDdTYcvmmXFyL6K-FGsokdnLwGf/exec",   // Google Apps Script 웹앱 URL (배포됨)
   demoEnabled: false,  // 배포본: 시험 코드 비활성 · 서버 연결 전까지 '준비 중' 상태
   latest: { version: "v1.0", label: "v1.0 (2026.12)", file: "AI에이전트_가이드_v1.0_2026-12.pdf" },
   demo: { downloadUrl: "", monthlyPassword: "", codes: {}, extras: { deluxe: [], premium: [] } }
@@ -482,6 +484,53 @@ const HUB = {
     return Math.round((e0.getTime() - t0.getTime()) / 86400000);
   }
 
+  /* 서버 응답 처리 — Apps Script 웹앱은 첫 요청이 몇 초 걸릴 때가 있어 20초 제한을 두고,
+     JSON 이 아닌 응답(배포 권한 오류 HTML 등)과 HTTP 오류는 실패로 처리합니다. */
+  const FETCH_TIMEOUT_MS = 20000;
+  function postJson(url, payload, timeoutMs) {
+    return new Promise(function (resolve, reject) {
+      let settled = false;
+      let timer = null;
+      const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+      function done(err, val) {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        if (err) reject(err); else resolve(val);
+      }
+      if (ctrl) {
+        timer = setTimeout(function () {
+          try { ctrl.abort(); } catch (e) {}
+          done(new Error("timeout"));
+        }, timeoutMs);
+      }
+      const opts = {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        cache: "no-store"
+      };
+      if (ctrl) opts.signal = ctrl.signal;
+      fetch(url, opts).then(function (r) {
+        if (!r.ok) { done(new Error("http_" + r.status)); return; }
+        r.text().then(function (txt) {
+          let data;
+          try { data = JSON.parse(txt); } catch (e) { done(new Error("bad_json")); return; }
+          if (!data || typeof data !== "object") { done(new Error("bad_json")); return; }
+          done(null, data);
+        }, function () { done(new Error("read_failed")); });
+      }, function (err) { done(err || new Error("network")); });
+    });
+  }
+
+  /* 다운로드 링크는 https(또는 로컬 시험 모드 상대 경로)만 허용 */
+  function safeUrl(u) {
+    const s = String(u == null ? "" : u).trim();
+    if (/^https:\/\//i.test(s)) return s;
+    if (/^\.\.?\//.test(s)) return s;
+    return "#";
+  }
+
   function show(state, html) {
     result.innerHTML = '<div class="box ' + state + '">' + html + "</div>";
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -506,11 +555,10 @@ const HUB = {
         version: HUB.latest.version, label: HUB.latest.label, file: HUB.latest.file, demo: true
       });
     }
-    return fetch(HUB.endpoint, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({ code: code })
-    }).then(function (r) { return r.json(); });
+    return postJson(HUB.endpoint, { code: code }, FETCH_TIMEOUT_MS).then(function (data) {
+      if (data.ok === false) return { valid: false, reason: data.reason || "server" };
+      return data;
+    });
   }
 
   const TIER_LABEL = { standard: "Standard", deluxe: "Deluxe", premium: "Premium" };
@@ -518,12 +566,13 @@ const HUB = {
   function extrasHtml(tier, res) {
     const extras = (res && res.extras) ? res.extras : (res && res.demo ? HUB.demo.extras : null);
     if (!extras) return "";
+    const blankAttrs = (res && res.demo) ? "" : ' target="_blank" rel="noopener noreferrer"';
     function listHtml(arr) {
       return "<ul>" + (arr || []).map(function (x) {
-        const href = esc(x.url || x.downloadUrl || "#");
+        const href = esc(safeUrl(x.url || x.downloadUrl || ""));
         const file = esc(x.file || "");
         const label = esc(x.label || x.file || "자료");
-        return '<li><a class="dl" href="' + href + '" download="' + file + '">↓ ' + label + "</a>" +
+        return '<li><a class="dl" href="' + href + '"' + blankAttrs + ' download="' + file + '">↓ ' + label + "</a>" +
           (x.size ? '<span class="sz">' + esc(x.size) + "</span>" : "") +
           (file ? '<span class="sz"><code>' + file + "</code></span>" : "") + "</li>";
       }).join("") + "</ul>";
@@ -544,11 +593,12 @@ const HUB = {
   function renderSuccess(res) {
     const exp = parseDate(res.expires);
     const pur = parseDate(res.purchased);
+    if (!exp) { renderUnknown(); return; }
     const left = daysLeft(exp);
     const ver = esc(res.version || HUB.latest.version);
     const label = esc(res.label || HUB.latest.label);
     const file = esc(res.file || HUB.latest.file);
-    const url = esc(res.downloadUrl || "#");
+    const url = esc(safeUrl(res.downloadUrl || ""));
     const pw = res.monthlyPassword ? esc(res.monthlyPassword) : "";
     const tier = TIER_LABEL[res.tier] ? res.tier : "standard";
     const tierLabel = TIER_LABEL[tier];
@@ -562,7 +612,7 @@ const HUB = {
         '<div><dt>만료일 (구매일 + 24개월)</dt><dd>' + fmtDate(exp) + " <small>· D-" + left + "</small></dd></div>" +
       "</dl>" +
       '<div class="dl-row">' +
-        '<a class="btn teal" href="' + url + '" download="' + file + '" id="dl-link">최신 개정판 PDF 내려받기 (' + ver + ")</a>" +
+        '<a class="btn teal" href="' + url + '"' + (res.demo ? "" : ' target="_blank" rel="noopener noreferrer"') + ' download="' + file + '" id="dl-link">최신 개정판 PDF 내려받기 (' + ver + ")</a>" +
         '<span class="fine" style="margin:0">파일 이름: <code>' + file + "</code>" + (res.demo ? " · 로컬 시험용 링크" : "") + "</span>" +
       "</div>" +
       (pw
@@ -599,20 +649,30 @@ const HUB = {
     }
     btn.disabled = true;
     btn.textContent = "확인 중…";
+    result.setAttribute("aria-busy", "true");
+    show("", '<p>구매코드를 확인하고 있습니다…</p>');
     Promise.resolve()
       .then(function () { return verify(code); })
       .then(function (res) {
         if (!res) { renderUnknown(); return; }
-        if (res.valid === true || res.ok === true && res.valid !== false) {
+        if (res.valid === true) {
           if (!res.expires) { renderUnknown(); return; }
           const exp = parseDate(res.expires);
-          if (exp && daysLeft(exp) < 0) { renderExpired(res); return; }
+          if (!exp) { renderUnknown(); return; }
+          if (daysLeft(exp) < 0) {
+            try { sessionStorage.removeItem(STORE_KEY); } catch (err) {}
+            renderExpired(res);
+            return;
+          }
           try { sessionStorage.setItem(STORE_KEY, code); } catch (err) {}
           renderSuccess(res);
         } else if (res.reason === "expired") {
+          try { sessionStorage.removeItem(STORE_KEY); } catch (err) {}
           renderExpired(res);
         } else if (res.reason === "pending") {
           show("warn", '<p class="head"><span class="ic">i</span>구매코드 확인 서버를 준비 중입니다</p><p>지금은 자료실 구매코드 확인 서버를 연결하는 중이라 코드를 확인할 수 없습니다. 곧 열립니다. 그동안 받으신 파일과 이번 달 PDF 암호는 <b>크몽 구매자 메시지</b>로 안내합니다.</p>');
+        } else if (res.reason === "server" || res.reason === "offline") {
+          showError("지금은 확인 서버에 연결되지 않습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 <b>크몽 메시지</b>로 문의해 주세요.");
         } else {
           try { sessionStorage.removeItem(STORE_KEY); } catch (err) {}
           renderUnknown();
@@ -622,6 +682,7 @@ const HUB = {
         showError("지금 확인이 되지 않습니다. 잠시 후 다시 시도해 주세요. 계속 안 되면 <b>크몽 메시지</b>로 문의해 주세요.");
       })
       .finally(function () {
+        result.removeAttribute("aria-busy");
         btn.disabled = false;
         btn.textContent = "구매코드 확인";
       });
