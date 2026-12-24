@@ -48,6 +48,39 @@
     });
   }
 
+  // Language links (Japanese / Traditional Chinese) for the KO-EN pages:
+  // the pages themselves stay as they are, the two extra buttons are added here.
+  function siteRoot() {
+    var dir = location.pathname.replace(/[^/]*$/, '');
+    var depth = dir.split('/').filter(function (x) { return x.length > 0; }).length;
+    var up = '';
+    for (var i = 0; i < depth; i++) up += '../';
+    return up;
+  }
+
+  if (SWITCHABLE) {
+    var langBox = document.querySelector('.lang');
+    if (langBox && !langBox.querySelector('a[href$="ja/"]')) {
+      var root = siteRoot();
+      var extra = [
+        { href: root + 'ja/', text: '日本語', lang: 'ja' },
+        { href: root + 'zh-hant/', text: '中文', lang: 'zh-Hant' }
+      ];
+      for (var k = 0; k < extra.length; k++) {
+        var a = document.createElement('a');
+        a.href = extra[k].href;
+        a.textContent = extra[k].text;
+        a.setAttribute('lang', extra[k].lang);
+        a.setAttribute('hreflang', extra[k].lang);
+        langBox.appendChild(a);
+      }
+      var css = document.createElement('link');
+      css.rel = 'stylesheet';
+      css.href = root + 'lang.css?v=1';
+      document.head.appendChild(css);
+    }
+  }
+
   // header shadow on scroll
   var header = document.querySelector('.site-header');
   var onScroll = function () {
