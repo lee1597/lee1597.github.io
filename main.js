@@ -20,7 +20,7 @@
   var PAGE_LANG = root.getAttribute('lang') || 'ko';
   var SWITCHABLE = (PAGE_LANG === 'ko' || PAGE_LANG === 'en') && !root.hasAttribute('data-fixed-lang');
 
-  function applyLang(lang) {
+  function applyLang(lang, remember) {
     if (lang !== 'en') lang = 'ko';
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
@@ -61,10 +61,10 @@
   if (SWITCHABLE) {
     var langBox = document.querySelector('.lang');
     if (langBox && !langBox.querySelector('a[href$="ja/"]')) {
-      var root = siteRoot();
+      var base = siteRoot();
       var extra = [
-        { href: root + 'ja/', text: '日本語', lang: 'ja' },
-        { href: root + 'zh-hant/', text: '中文', lang: 'zh-Hant' }
+        { href: base + 'ja/', text: '日本語', lang: 'ja' },
+        { href: base + 'zh-hant/', text: '中文', lang: 'zh-Hant' }
       ];
       for (var k = 0; k < extra.length; k++) {
         var a = document.createElement('a');
@@ -76,7 +76,7 @@
       }
       var css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = root + 'lang.css?v=1';
+      css.href = base + 'lang.css?v=1';
       document.head.appendChild(css);
     }
   }
