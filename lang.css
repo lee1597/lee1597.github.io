@@ -51,3 +51,9 @@
 @media (max-width:620px){
   .mkt-card{grid-template-columns:104px 1fr;gap:18px}
 }
+
+/* Book pages — related-link rows must wrap on narrow screens (2026-12-24) */
+@media (max-width:760px){
+  .rel a{flex-wrap:wrap;gap:4px 12px}
+  .rel a span{white-space:normal}
+}
