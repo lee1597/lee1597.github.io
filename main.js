@@ -15,7 +15,12 @@
     en: root.getAttribute('data-desc-en') || 'The official site of Jay Lee — author and novelist. Books, essays and serials: The Path of Desire, The Thirty-Six Stratagems, 2 Millimeters of the Abyss and How to Talk to Pickle.'
   };
 
-  function applyLang(lang, remember) {
+  // Japanese and Chinese pages carry their own fixed language: leave their
+  // title, description and markup alone and only run the scroll reveal.
+  var PAGE_LANG = root.getAttribute('lang') || 'ko';
+  var SWITCHABLE = (PAGE_LANG === 'ko' || PAGE_LANG === 'en') && !root.hasAttribute('data-fixed-lang');
+
+  function applyLang(lang) {
     if (lang !== 'en') lang = 'ko';
     root.setAttribute('data-lang', lang);
     root.setAttribute('lang', lang);
@@ -32,14 +37,16 @@
   }
 
   // initialise from whatever the head script decided
-  applyLang(root.getAttribute('data-lang') || 'ko', false);
+  if (SWITCHABLE) {
+    applyLang(root.getAttribute('data-lang') || 'ko', false);
 
-  document.addEventListener('click', function (ev) {
-    var btn = ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
-    if (!btn) return;
-    ev.preventDefault();
-    applyLang(btn.getAttribute('data-set-lang'), true);
-  });
+    document.addEventListener('click', function (ev) {
+      var btn = ev.target.closest ? ev.target.closest('[data-set-lang]') : null;
+      if (!btn) return;
+      ev.preventDefault();
+      applyLang(btn.getAttribute('data-set-lang'), true);
+    });
+  }
 
   // header shadow on scroll
   var header = document.querySelector('.site-header');

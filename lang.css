@@ -1,0 +1,53 @@
+/* Jay Lee — language switcher + Japanese / Traditional Chinese pages (2026-12-24) */
+/* ============================================================
+   Language switcher — 4 languages (2026-12-24)
+   ============================================================ */
+.lang{flex-wrap:nowrap}
+.lang a{
+  font-size:11px;letter-spacing:.1em;font-weight:500;color:var(--mute);
+  padding:6px 10px;border-radius:999px;line-height:1;white-space:nowrap;
+  transition:color .2s,background .25s var(--ease)
+}
+.lang a:hover{color:var(--ink);background:rgba(196,163,95,.14)}
+.lang a[aria-current="page"]{background:var(--navy);color:var(--ivory)}
+.lang button{padding:6px 10px}
+@media (max-width:760px){
+  .lang a,.lang button{padding:5px 8px;font-size:10.5px;letter-spacing:.04em}
+}
+
+/* ============================================================
+   Japanese / Chinese pages (2026-12-24)
+   ============================================================ */
+[lang="ja"] body,[lang="zh-Hant"] body{font-family:"Inter","Hiragino Sans","Yu Gothic","Noto Sans JP","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;word-break:normal}
+[lang="ja"] h1,[lang="ja"] h2,[lang="ja"] h3,[lang="ja"] h4,[lang="zh-Hant"] h1,[lang="zh-Hant"] h2,[lang="zh-Hant"] h3,[lang="zh-Hant"] h4{
+  font-family:var(--serif),"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif TC",serif;font-weight:500
+}
+[lang="ja"] .hero h1,[lang="zh-Hant"] .hero h1{font-size:clamp(46px,7vw,84px);letter-spacing:-.01em}
+[lang="ja"] .hero__lead,[lang="zh-Hant"] .hero__lead{line-height:1.95;letter-spacing:.01em}
+[lang="ja"] .sec-head h2,[lang="zh-Hant"] .sec-head h2{letter-spacing:0}
+.mkt-hero{padding:clamp(54px,7vw,96px) 0 clamp(44px,5vw,64px)}
+.mkt-hero__inner{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(26px,4vw,54px);align-items:center}
+.mkt-hero__cover{display:flex;justify-content:center;align-items:center;position:relative}
+.mkt-hero__cover img{width:min(62%,300px);border-radius:2px;box-shadow:0 30px 54px -22px rgba(11,19,38,.5),0 5px 12px rgba(11,19,38,.14)}
+.mkt-hero__cover .frame{position:absolute;inset:8% 19%;border:1px solid var(--hair-gold);z-index:-1}
+.mkt-note{font-size:13px;line-height:1.8;color:var(--mute);margin-top:14px;max-width:36em}
+.mkt-note a{color:var(--ink);border-bottom:1px solid var(--hair-gold)}
+.mkt-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.mkt-card{display:grid;grid-template-columns:170px 1fr;gap:clamp(20px,3vw,40px);align-items:start;padding:clamp(26px,3.6vw,40px) 0;border-top:1px solid var(--hair-gold-soft)}
+.mkt-card:first-of-type{border-top:1px solid var(--hair-gold)}
+.mkt-card__cover img{width:100%;border-radius:2px;box-shadow:0 22px 40px -20px rgba(11,19,38,.42)}
+.mkt-card h3{font-size:clamp(22px,2.6vw,30px);line-height:1.25}
+.mkt-card__sub{font-family:var(--serif);font-style:italic;color:var(--mute);font-size:16px;margin-top:6px;line-height:1.5}
+.mkt-card p.desc{font-size:15.5px;line-height:1.85;margin-top:12px;max-width:42em}
+.mkt-tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:10px}
+.mkt-tag .dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.mkt-status{display:inline-block;margin-top:10px;padding:6px 12px;border:1px solid var(--hair-gold);border-radius:999px;font-size:11.5px;letter-spacing:.06em;color:var(--gold-deep);background:rgba(196,163,95,.1)}
+@media (max-width:980px){
+  .mkt-hero__inner{grid-template-columns:1fr;gap:32px}
+  .mkt-hero__cover{order:-1}
+  .mkt-hero__cover img{width:min(58%,230px)}
+  .mkt-hero__cover .frame{inset:6% 22%}
+}
+@media (max-width:620px){
+  .mkt-card{grid-template-columns:104px 1fr;gap:18px}
+}
