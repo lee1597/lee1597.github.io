@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jay Lee — 작가, 소설가</title>
-<meta name="description" content="Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 웹소설과 영상 채널을 한곳에 모았습니다.">
+<meta name="description" content="Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』(The Path of Desire), 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 『피클에게 말을 거는 법』의 영문·일본어판과 웹소설·에세이·영상 채널을 한곳에 모았습니다.">
 <meta name="author" content="Jay Lee">
 <meta name="google-site-verification" content="CsNhafinRO4DBTXWtpvafbjsuJyRwsceUjtpZeHMaJg" />
 <meta name="msvalidate.01" content="5F227C41E6BE4BC7333FC9A76580A6A4" />
@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=Noto+Serif+KR:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <style>
 /* visitor counter (footer) ---------------------------------- */
 .footer-visits{margin-top:20px;padding-top:16px;border-top:1px solid rgba(250,248,245,.10);display:flex;justify-content:center}
@@ -70,7 +70,7 @@
       "image": "https://lee1597.github.io/author-avatar.jpg",
       "jobTitle": "Author and novelist",
       "email": "authorjaylee@gmail.com",
-      "description": "Author and novelist. Author of The Thirty-Six Stratagems: Ancient Strategy for the Age of AI and 2 Millimeters of the Abyss.",
+      "description": "Author and novelist. Author of The Path of Desire: A 5,000-Year History of Logistics, The Thirty-Six Stratagems: Ancient Strategy for the Age of AI, 2 Millimeters of the Abyss and How to Talk to Pickle.",
       "knowsAbout": [
         "Logistics",
         "Supply chain management",
@@ -236,54 +236,181 @@
     {
       "@type": "Book",
       "@id": "https://lee1597.github.io/#book-pickle",
-      "name": "피클에게 말을 거는 법",
-      "alternateName": "처음 쓰는 사람을 위한 피클 안내서",
-      "description": "AI 비서에게 일을 맡기는 가장 다정한 방법. 무엇을 맡기고 무엇을 맡기지 않을지, 로그인과 결제를 어디까지 허락할지, 30장의 실제 화면과 함께 차근차근 안내하는 한국어 안내서.",
+      "name": "How to Talk to Pickle",
+      "alternateName": ["피클에게 말을 거는 법", "Pickleに話しかける方法"],
+      "description": "The kindest way to hand work to an AI assistant — what to delegate and what to keep, how far to let it into your logins and payments, walked through with thirty real screens. Korean edition (Kyobo Book Centre POD, 146 pp.), English edition and Japanese edition (Amazon Kindle).",
       "author": {
         "@id": "https://lee1597.github.io/#person"
       },
-      "inLanguage": "ko",
+      "inLanguage": ["ko", "en", "ja"],
       "genre": "Guide",
       "numberOfPages": 146,
-      "bookFormat": "https://schema.org/Paperback",
       "datePublished": "2026-12-18",
-      "image": "https://lee1597.github.io/cover-pickle.jpg",
+      "image": "https://lee1597.github.io/cover-pickle-en.jpg",
       "url": "https://lee1597.github.io/books/pickle/",
-      "identifier": [
+      "workExample": [
         {
-          "@type": "PropertyValue",
-          "propertyID": "ISBN",
-          "value": "978-89-24-29443-9"
+          "@type": "Book",
+          "name": "피클에게 말을 거는 법",
+          "bookFormat": "https://schema.org/Paperback",
+          "inLanguage": "ko",
+          "url": "https://product.kyobobook.co.kr/detail/S000222180291",
+          "identifier": [
+            {
+              "@type": "PropertyValue",
+              "propertyID": "ISBN",
+              "value": "978-89-24-29443-9"
+            },
+            {
+              "@type": "PropertyValue",
+              "propertyID": "KyoboProductId",
+              "value": "S000222180291"
+            }
+          ]
         },
         {
-          "@type": "PropertyValue",
-          "propertyID": "KyoboProductId",
-          "value": "S000222180291"
+          "@type": "Book",
+          "name": "How to Talk to Pickle: A Pickle Guide for First-Time Users",
+          "bookFormat": "https://schema.org/EBook",
+          "inLanguage": "en",
+          "url": "https://www.amazon.com/dp/B0HXGB6GP2",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ASIN",
+            "value": "B0HXGB6GP2"
+          }
+        },
+        {
+          "@type": "Book",
+          "name": "Pickleに話しかける方法: はじめて使う人のためのPickleガイド",
+          "bookFormat": "https://schema.org/EBook",
+          "inLanguage": "ja",
+          "url": "https://www.amazon.co.jp/dp/B0HXG6Z1TN",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ASIN",
+            "value": "B0HXG6Z1TN"
+          }
         }
       ],
-      "offers": {
-        "@type": "Offer",
-        "price": "13800",
-        "priceCurrency": "KRW",
-        "availability": "https://schema.org/InStock",
-        "url": "https://product.kyobobook.co.kr/detail/S000222180291"
-      }
+      "offers": [
+        {
+          "@type": "Offer",
+          "price": "13800",
+          "priceCurrency": "KRW",
+          "availability": "https://schema.org/InStock",
+          "url": "https://product.kyobobook.co.kr/detail/S000222180291",
+          "itemOffered": {
+            "@type": "Book",
+            "bookFormat": "https://schema.org/Paperback",
+            "inLanguage": "ko"
+          }
+        },
+        {
+          "@type": "Offer",
+          "sku": "B0HXGB6GP2",
+          "price": "4.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.com/dp/B0HXGB6GP2",
+          "itemOffered": {
+            "@type": "Book",
+            "bookFormat": "https://schema.org/EBook",
+            "inLanguage": "en"
+          }
+        },
+        {
+          "@type": "Offer",
+          "sku": "B0HXG6Z1TN",
+          "price": "750",
+          "priceCurrency": "JPY",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.co.jp/dp/B0HXG6Z1TN",
+          "itemOffered": {
+            "@type": "Book",
+            "bookFormat": "https://schema.org/EBook",
+            "inLanguage": "ja"
+          }
+        }
+      ]
     },
     {
       "@type": "Book",
       "@id": "https://lee1597.github.io/#book-path",
       "name": "The Path of Desire",
       "alternateName": "욕망의 경로",
-      "description": "Spices and silk, railways and containers, and the dawn delivery on your doorstep: five thousand years of how human craving built the arteries of the world. Korean manuscript complete; English edition in preparation.",
+      "description": "From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price — spices and silk, railways and containers, and the dawn delivery on your doorstep: five thousand years of how human craving built the arteries of the world. English edition published on Amazon KDP, 23 December 2026; the Korean edition is in preparation.",
       "author": {
         "@id": "https://lee1597.github.io/#person"
       },
-      "inLanguage": "ko",
+      "inLanguage": "en",
       "genre": "Logistics history",
-      "numberOfPages": 259,
-      "image": "https://lee1597.github.io/cover-path.jpg",
+      "numberOfPages": 448,
+      "datePublished": "2026-12-23",
+      "image": "https://lee1597.github.io/cover-path-en.jpg",
       "url": "https://lee1597.github.io/books/path/",
-      "creativeWorkStatus": "In preparation"
+      "sameAs": [
+        "https://www.amazon.com/dp/B0HXFST11Q",
+        "https://www.amazon.com/dp/B0HXG748MC"
+      ],
+      "workExample": [
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/EBook",
+          "inLanguage": "en",
+          "url": "https://www.amazon.com/dp/B0HXFST11Q",
+          "identifier": {
+            "@type": "PropertyValue",
+            "propertyID": "ASIN",
+            "value": "B0HXFST11Q"
+          }
+        },
+        {
+          "@type": "Book",
+          "bookFormat": "https://schema.org/Paperback",
+          "inLanguage": "en",
+          "url": "https://www.amazon.com/dp/B0HXG748MC",
+          "identifier": [
+            {
+              "@type": "PropertyValue",
+              "propertyID": "ASIN",
+              "value": "B0HXG748MC"
+            },
+            {
+              "@type": "PropertyValue",
+              "propertyID": "ISBN",
+              "value": "979-8-15606-506-6"
+            }
+          ]
+        }
+      ],
+      "offers": [
+        {
+          "@type": "Offer",
+          "sku": "B0HXFST11Q",
+          "price": "9.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.com/dp/B0HXFST11Q",
+          "itemOffered": {
+            "@type": "Book",
+            "bookFormat": "https://schema.org/EBook"
+          }
+        },
+        {
+          "@type": "Offer",
+          "sku": "B0HXG748MC",
+          "price": "29.99",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.amazon.com/dp/B0HXG748MC",
+          "itemOffered": {
+            "@type": "Book",
+            "bookFormat": "https://schema.org/Paperback",
+            "isbn": "9798156065066"
+          }
+        }
+      ]
     },
     {
       "@type": "FAQPage",
@@ -296,7 +423,7 @@
           "name": "Jay Lee는 어떤 작가인가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "물류학 박사이자 소설가입니다. 물류의 5,000년사를 다룬 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』을 썼고, 2026년 12월 영문판 두 종을 아마존 KDP로, 교보문고 POD로 『피클에게 말을 거는 법』을 냈습니다."
+            "text": "물류학 박사이자 소설가입니다. 물류의 5,000년사를 다룬 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』을 썼고, 2026년 12월 영문판 네 종(The Path of Desire, The Thirty-Six Stratagems, 2 Millimeters of the Abyss, How to Talk to Pickle)과 일본어판 한 종을 아마존 KDP로, 교보문고 POD로 『피클에게 말을 거는 법』을 냈습니다."
           }
         },
         {
@@ -304,7 +431,7 @@
           "name": "『욕망의 경로』는 어떤 책이고 언제 볼 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "물류의 5,000년을 추적한 교양서입니다. 국문 원고는 완성되어 출간을 준비하고 있고, 영문판 The Path of Desire: A 5,000-Year History of Logistics도 함께 번역하고 있습니다. 출간 소식은 Substack에서 가장 먼저 전합니다."
+            "text": "물류의 5,000년을 추적한 교양서입니다. 영문판 The Path of Desire: From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price가 2026년 12월 23일 Amazon KDP로 출간되었습니다(Kindle $9.99 · 페이퍼백 448쪽 $29.99). 국문판은 출간을 준비하고 있습니다. 출간 소식은 Substack에서 가장 먼저 전합니다."
           }
         },
         {
@@ -328,7 +455,7 @@
           "name": "『피클에게 말을 거는 법』은 어디에서 살 수 있나요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "교보문고 POD로만 유통합니다. 146쪽, 13,800원, 2026년 12월 18일 발행이며 ISBN은 978-89-24-29443-9입니다."
+            "text": "국문판은 교보문고 POD로 유통합니다(146쪽, 13,800원, 2026년 12월 18일 발행, ISBN 978-89-24-29443-9). 영문판 How to Talk to Pickle: A Pickle Guide for First-Time Users와 일본어판 Pickleに話しかける方法은 Amazon KDP Kindle로 출간되었습니다(English $4.99 · 日本語 ¥750)."
           }
         },
         {
@@ -347,6 +474,15 @@
 </head>
 <body>
 <a class="skip" href="#main"><span class="ko">본문으로 건너뛰기</span><span class="en">Skip to content</span></a>
+
+<a class="promo-ribbon" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener">
+  <span class="promo-ribbon__inner">
+    <span class="promo-ribbon__dot" aria-hidden="true"></span>
+    <span class="ko"><strong>Kindle 5일 무료</strong> · 『2밀리미터의 심연』 12월 25일 17:00 ~ 12월 30일 16:59 (KST)</span>
+    <span class="en"><strong>Free on Kindle</strong> · 2 Millimeters of the Abyss — 25 Dec 17:00 – 30 Dec 16:59 KST (25–29 Dec PST)</span>
+    <span class="promo-ribbon__cta"><span class="ko">무료로 받기</span><span class="en">Get it free</span> <span aria-hidden="true">→</span></span>
+  </span>
+</a>
 
 <header class="site-header" id="top">
   <div class="wrap header-inner">
@@ -391,22 +527,128 @@
             <span class="ko">에세이 읽기</span><span class="en">Essays</span>
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a class="btn btn--ghost" href="https://www.amazon.com/stores/Jay-Lee/author/B0HVK4J43S" target="_blank" rel="noopener">
-            <span class="ko">아마존 작가 페이지</span><span class="en">Amazon author page</span>
-            <span class="arrow" aria-hidden="true">↗</span>
+          <a class="btn btn--gold" href="#amazon">
+            <span class="ko">아마존 출간작 네 권</span><span class="en">Four books on Amazon</span>
+            <span class="arrow" aria-hidden="true">↓</span>
           </a>
         </div>
+        <p class="hero__meta">
+          <span><span class="ko">Kindle · 페이퍼백</span><span class="en">Kindle · Paperback</span></span>
+          <span><span class="ko">영문 4종 · 일본어 1종</span><span class="en">Four English titles · one Japanese edition</span></span>
+          <span>Substack · Essays</span>
+        </p>
       </div>
 
       <div class="hero-art">
         <div class="hero-art__frame" aria-hidden="true"></div>
-        <figure class="cover-back">
+        <figure class="cover-back cover-back--left">
           <img src="cover-36.jpg" width="900" height="1350" alt="The Thirty-Six Stratagems — book cover" loading="eager" decoding="async">
         </figure>
-        <figure class="cover-front">
+        <figure class="cover-back cover-back--right">
           <img src="cover-2mm.jpg" width="900" height="1350" alt="2 Millimeters of the Abyss — book cover" loading="eager" decoding="async">
         </figure>
-        <p class="hero-art__caption"><span class="ko">『삼십육계』 · 『2밀리미터의 심연』</span><span class="en">The Thirty-Six Stratagems · 2 Millimeters of the Abyss</span></p>
+        <figure class="cover-front">
+          <img src="cover-path-en.jpg" width="900" height="1440" alt="The Path of Desire — book cover" loading="eager" decoding="async">
+        </figure>
+        <p class="hero-art__caption"><span class="ko">『The Path of Desire』 · 『삼십육계』 · 『2밀리미터의 심연』</span><span class="en">The Path of Desire · The Thirty-Six Stratagems · 2 Millimeters of the Abyss</span></p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= AMAZON SHOWCASE ================= -->
+  <section class="showcase" id="amazon" aria-label="Amazon — Kindle &amp; Paperback">
+    <div class="wrap">
+      <header class="showcase__head reveal">
+        <div>
+          <p class="sec-num">On Amazon — Kindle &amp; Paperback</p>
+          <h2><span class="ko">아마존에서 바로 만나는 네 권</span><span class="en">Four Books, Live on Amazon</span></h2>
+          <p class="showcase__lead">
+            <span class="ko">『The Path of Desire』와 『How to Talk to Pickle』 영문·일본어판이 새로 출간되었습니다. 표지나 구매 버튼을 누르면 아마존 상품 페이지로 바로 이동합니다.</span>
+            <span class="en">The Path of Desire, The Thirty-Six Stratagems, 2 Millimeters of the Abyss, and How to Talk to Pickle in English and Japanese are all live now. Tap a cover or a button to buy directly on Amazon.</span>
+          </p>
+        </div>
+        <a class="showcase__promo" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener">
+          <span class="promo-ribbon__dot" aria-hidden="true"></span>
+          <span><strong><span class="ko">무료</span><span class="en">Free on Kindle</span></strong> · <span class="ko">12월 25일 17:00 – 12월 30일 16:59 KST (PST 25–29일)</span><span class="en">25 Dec 17:00 – 30 Dec 16:59 KST (25–29 Dec PST)</span></span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </header>
+
+      <div class="showcase__grid">
+        <!-- The Path of Desire -->
+        <article class="scard reveal">
+          <a class="scard__cover" href="https://www.amazon.com/dp/B0HXFST11Q" target="_blank" rel="noopener" aria-label="The Path of Desire — Amazon">
+            <img src="cover-path-en.jpg" width="900" height="1440" alt="The Path of Desire — book cover" loading="lazy" decoding="async">
+          </a>
+          <div class="scard__body">
+            <p class="scard__tag"><span class="chip chip--new"><span class="ko">신간</span><span class="en">New</span></span><span>23 Dec 2026</span></p>
+            <h3>The Path of Desire</h3>
+            <p class="scard__sub">From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price</p>
+            <p class="scard__price">Kindle $9.99 · Paperback $29.99 · 448 pp.</p>
+            <div class="scard__links">
+              <a class="buybtn buybtn--solid" href="https://www.amazon.com/dp/B0HXFST11Q" target="_blank" rel="noopener">Kindle <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="buybtn" href="https://www.amazon.com/dp/B0HXG748MC" target="_blank" rel="noopener">Paperback <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- The Thirty-Six Stratagems -->
+        <article class="scard reveal">
+          <a class="scard__cover" href="https://www.amazon.com/dp/B0HVPS46ST" target="_blank" rel="noopener" aria-label="The Thirty-Six Stratagems — Amazon">
+            <img src="cover-36.jpg" width="900" height="1350" alt="The Thirty-Six Stratagems — book cover" loading="lazy" decoding="async">
+          </a>
+          <div class="scard__body">
+            <p class="scard__tag"><span class="chip"><span class="ko">개정판 · 도판 38점</span><span class="en">Revised · 38 plates</span></span></p>
+            <h3>The Thirty-Six Stratagems</h3>
+            <p class="scard__sub">Ancient Strategy for the Age of AI</p>
+            <p class="scard__price">Kindle $9.99 · Paperback $24.99</p>
+            <div class="scard__links">
+              <a class="buybtn buybtn--solid" href="https://www.amazon.com/dp/B0HVPS46ST" target="_blank" rel="noopener">Kindle <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="buybtn" href="https://www.amazon.com/dp/B0HVPV6GYY" target="_blank" rel="noopener">Paperback <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 Millimeters of the Abyss -->
+        <article class="scard reveal">
+          <a class="scard__cover" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener" aria-label="2 Millimeters of the Abyss — Amazon">
+            <img src="cover-2mm.jpg" width="900" height="1350" alt="2 Millimeters of the Abyss — book cover" loading="lazy" decoding="async">
+          </a>
+          <div class="scard__body">
+            <p class="scard__tag"><span class="chip chip--free"><span class="ko">무료 · 12/25–29 (PST)</span><span class="en">Free · 25–29 Dec PST</span></span></p>
+            <h3>2 Millimeters of the Abyss</h3>
+            <p class="scard__sub">A Record of the Distance God Could Never Cross</p>
+            <p class="scard__price">Kindle $4.99 <span class="ko">(행사 중 무료)</span><span class="en">(free during the promotion)</span> · Paperback $9.99</p>
+            <div class="scard__links">
+              <a class="buybtn buybtn--solid" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener">Kindle <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="buybtn" href="https://www.amazon.com/dp/B0HVN6XLB6" target="_blank" rel="noopener">Paperback <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- How to Talk to Pickle (English / Japanese) -->
+        <article class="scard reveal">
+          <a class="scard__cover" href="https://www.amazon.com/dp/B0HXGB6GP2" target="_blank" rel="noopener" aria-label="How to Talk to Pickle — Amazon">
+            <img src="cover-pickle-en.jpg" width="900" height="1440" alt="How to Talk to Pickle — book cover" loading="lazy" decoding="async">
+          </a>
+          <div class="scard__body">
+            <p class="scard__tag"><span class="chip chip--new"><span class="ko">신간</span><span class="en">New</span></span><span class="ko">영문 · 日本語</span><span class="en">English · 日本語</span></p>
+            <h3>How to Talk to Pickle</h3>
+            <p class="scard__sub">A Pickle Guide for First-Time Users · <span lang="ja">Pickleに話しかける方法</span></p>
+            <p class="scard__price">English Kindle $4.99 · <span lang="ja">日本語 Kindle ¥750</span></p>
+            <div class="scard__links">
+              <a class="buybtn buybtn--solid" href="https://www.amazon.com/dp/B0HXGB6GP2" target="_blank" rel="noopener">English <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="buybtn" href="https://www.amazon.co.jp/dp/B0HXG6Z1TN" target="_blank" rel="noopener"><span lang="ja">日本語</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            </div>
+            <p class="scard__note"><span class="ko">국문판은 <a href="https://product.kyobobook.co.kr/detail/S000222180291" target="_blank" rel="noopener">교보문고 POD</a>로 만날 수 있습니다.</span><span class="en">The Korean edition is available in print through <a href="https://product.kyobobook.co.kr/detail/S000222180291" target="_blank" rel="noopener">Kyobo Book Centre POD</a>.</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="showcase__foot">
+        <span><span class="ko">아마존 작가 페이지</span><span class="en">Amazon author page</span> — <a href="https://www.amazon.com/stores/Jay-Lee/author/B0HVK4J43S" target="_blank" rel="noopener">Jay Lee | Amazon <span class="arrow" aria-hidden="true">↗</span></a></span>
+        <a href="#books"><span class="ko">책 소개 모두 보기</span><span class="en">Read about every book</span> <span aria-hidden="true">↓</span></a>
       </div>
     </div>
   </section>
@@ -434,7 +676,7 @@
             <p class="book__kicker"><span class="ko">장편소설 · 2026</span><span class="en">Novel · 2026</span><span class="badge badge--promo"><span class="ko">크리스마스 무료</span><span class="en">Free on Kindle</span></span></p>
             <h3><span class="ko">2밀리미터의 심연</span><span class="en">2 Millimeters of the Abyss</span></h3>
             <p class="book__sub"><span class="ko">신이 결코 건널 수 없었던 거리의 기록</span><span class="en">A Record of the Distance God Could Never Cross</span></p>
-            <a class="promo-note" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener"><span class="ko">크리스마스 무료 행사: 2026년 12월 25~29일 (PST)</span><span class="en">Free on Kindle: Dec 25–29, 2026 (PST)</span> <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="promo-note" href="https://www.amazon.com/dp/B0HVKCXP1P" target="_blank" rel="noopener"><span class="ko">크리스마스 무료 행사: 2026년 12월 25일 17:00 ~ 12월 30일 16:59 (KST) · 12월 25~29일 (PST)</span><span class="en">Free on Kindle: 25 Dec 17:00 – 30 Dec 16:59 KST (25–29 Dec PST)</span> <span class="arrow" aria-hidden="true">↗</span></a>
             <p class="book__desc">
               <span class="ko">2070년, 인류는 지구를 초지능 Deus에게 넘겼다. 전쟁과 기근과 홍수는 한 세대 만에 끝났고, 인간의 감정은 40퍼센트에서 멈춰 섰다. 70년 뒤 2140년 11월 3일, 태양 흑점 폭발이 지구를 향해 온다. 완벽을 설계할 수 있게 된 시대에, 인간에게 남는 것은 무엇인가.</span>
               <span class="en">In 2070 humanity handed the Earth to an artificial superintelligence called Deus. War, famine and flood ended within a single generation; human feeling was capped at forty percent. Seventy years later, on 3 November 2140, a sunspot eruption is heading for Earth. What is left of a human being when perfection can be engineered?</span>
@@ -484,28 +726,29 @@
 
         <!-- Path of Desire -->
         <article class="book reveal">
-          <div class="book__cover book__cover--soon">
-            <img src="cover-path.jpg" width="900" height="1440" alt="The Path of Desire — Jay Lee, book cover" loading="lazy" decoding="async">
-          </div>
+          <a class="book__cover" href="https://www.amazon.com/dp/B0HXFST11Q" target="_blank" rel="noopener" aria-label="The Path of Desire — Amazon">
+            <img class="ko" src="cover-path.jpg" width="900" height="1440" alt="욕망의 경로 — Jay Lee, 책 표지" loading="lazy" decoding="async">
+            <img class="en" src="cover-path-en.jpg" width="900" height="1440" alt="The Path of Desire — Jay Lee, book cover" loading="lazy" decoding="async">
+          </a>
           <div class="book__body">
             <p class="book__kicker">
-              <span class="ko">교양</span><span class="en">Nonfiction</span>
-              <span class="badge"><span class="ko">준비 중</span><span class="en">In preparation</span></span>
+              <span class="ko">교양 · 물류사 · 2026</span><span class="en">Nonfiction · Logistics history · 2026</span>
+              <span class="badge badge--new"><span class="ko">신간 · 영문판</span><span class="en">New · English edition</span></span>
             </p>
             <h3><span class="ko">욕망의 경로</span><span class="en">The Path of Desire</span></h3>
             <p class="book__sub"><span class="ko">물류 5,000년사</span><span class="en">A 5,000-Year History of Logistics</span></p>
             <p class="book__desc">
-              <span class="ko">향신료와 비단, 철도와 컨테이너, 그리고 문 앞의 새벽 배송. 인간의 욕망이 어떻게 세계의 혈관을 만들었는지 추적한 물류 5,000년사입니다. 국문 원고는 완성되어 출간을 준비하고 있고, 영문판을 함께 옮기고 있습니다.</span>
-              <span class="en">Spices and silk, railways and containers, and the dawn delivery on your doorstep: five thousand years of how human craving built the arteries of the world. The Korean manuscript is complete and seeking a publisher; the English edition is in preparation.</span>
+              <span class="ko">향신료와 비단, 철도와 컨테이너, 그리고 문 앞의 새벽 배송. 인간의 욕망이 어떻게 세계의 혈관을 만들었는지 추적한 물류 5,000년사입니다. 영문판 <em>The Path of Desire: From a Single Peppercorn to Amazon’s Robots</em>가 2026년 12월 23일 Amazon KDP로 출간되었고(Kindle $9.99 · 페이퍼백 448쪽 $29.99), 국문판은 출간을 준비하고 있습니다.</span>
+              <span class="en">Spices and silk, railways and containers, and the dawn delivery on your doorstep: five thousand years of how human craving built the arteries of the world. The English edition — <em>From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price</em> — is out now on Amazon (Kindle $9.99 · Paperback, 448 pp., $29.99). The Korean edition is in preparation.</span>
             </p>
             <p class="book__specs">
-              <span><span class="ko">국문 원고 완성 · 영문판 준비 중</span><span class="en">Manuscript complete · English edition in preparation</span></span>
+              <span><span class="ko">448쪽</span><span class="en">448 pages</span></span>
+              <span><span class="ko">Kindle · 페이퍼백</span><span class="en">Kindle · Paperback</span></span>
+              <span><span class="ko">영문판 출간 · 국문판 준비 중</span><span class="en">English out now · Korean in preparation</span></span>
             </p>
             <div class="book__links">
-              <a class="link-pill" href="https://authorjaylee.substack.com" target="_blank" rel="noopener">
-                <span class="ko">출간 소식 받기</span><span class="en">Publication news</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <a class="link-pill link-pill--buy" href="https://www.amazon.com/dp/B0HXFST11Q" target="_blank" rel="noopener"><span class="ko">Kindle에서 보기</span><span class="en">Kindle</span> <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="link-pill" href="https://www.amazon.com/dp/B0HXG748MC" target="_blank" rel="noopener"><span class="ko">페이퍼백 보기</span><span class="en">Paperback</span> <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="link-pill link-pill--more" href="books/path/"><span class="ko">이 책 자세히</span><span class="en">Book page</span> <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -513,28 +756,30 @@
 
         <!-- Pickle -->
         <article class="book reveal">
-          <a class="book__cover" href="https://product.kyobobook.co.kr/detail/S000222180291" target="_blank" rel="noopener" aria-label="피클에게 말을 거는 법 — 교보문고">
-            <img src="cover-pickle.jpg" width="900" height="1277" alt="피클에게 말을 거는 법 — Jay Lee, 책 표지" loading="lazy" decoding="async">
+          <a class="book__cover" href="https://www.amazon.com/dp/B0HXGB6GP2" target="_blank" rel="noopener" aria-label="How to Talk to Pickle — Amazon">
+            <img class="ko" src="cover-pickle.jpg" width="900" height="1277" alt="피클에게 말을 거는 법 — Jay Lee, 책 표지" loading="lazy" decoding="async">
+            <img class="en" src="cover-pickle-en.jpg" width="900" height="1440" alt="How to Talk to Pickle — Jay Lee, book cover" loading="lazy" decoding="async">
           </a>
           <div class="book__body">
-            <p class="book__kicker"><span class="ko">안내서 · 2026</span><span class="en">Guide · 2026</span></p>
+            <p class="book__kicker"><span class="ko">안내서 · 2026</span><span class="en">Guide · 2026</span><span class="badge badge--new"><span class="ko">신간 · 영문·일본어판</span><span class="en">New · English &amp; Japanese</span></span></p>
             <h3><span class="ko">피클에게 말을 거는 법</span><span class="en">How to Talk to Pickle</span></h3>
             <p class="book__sub">
               <span class="ko">처음 쓰는 사람을 위한 피클 안내서</span>
-              <span class="en">A gentle guide for first-time users · Korean edition</span>
+              <span class="en">A Pickle Guide for First-Time Users · English · 日本語</span>
             </p>
             <p class="book__desc">
-              <span class="ko">AI 비서에게 일을 맡기는 가장 다정한 방법. 무엇을 맡기고 무엇을 맡기지 않을지, 로그인과 결제를 어디까지 허락할지, 30장의 실제 화면과 함께 차근차근 안내합니다.</span>
-              <span class="en">The kindest way to hand work to an AI assistant — what to delegate and what to keep, how far to let it into your logins and payments, walked through with thirty real screens. In Korean.</span>
+              <span class="ko">AI 비서에게 일을 맡기는 가장 다정한 방법. 무엇을 맡기고 무엇을 맡기지 않을지, 로그인과 결제를 어디까지 허락할지, 30장의 실제 화면과 함께 차근차근 안내합니다. 국문판은 교보문고 POD(146쪽, 13,800원), 영문판과 일본어판은 Amazon Kindle로 출간되었습니다.</span>
+              <span class="en">The kindest way to hand work to an AI assistant — what to delegate and what to keep, how far to let it into your logins and payments, walked through with thirty real screens. Now in English (Kindle, $4.99) and Japanese (<em>Pickleに話しかける方法</em>, Amazon.co.jp ¥750); the Korean edition (146 pp., ₩13,800) is in print through Kyobo Book Centre POD.</span>
             </p>
             <p class="book__specs">
-              <span><span class="ko">교보 POD · 13,800원 · 146쪽</span><span class="en">Kyobo POD · ₩13,800 · 146 pages</span></span>
+              <span><span class="ko">English 213쪽 · 日本語</span><span class="en">English 213 pp. · Japanese edition</span></span>
+              <span><span class="ko">국문판 교보 POD · 146쪽</span><span class="en">Korean 146 pp. · Kyobo POD</span></span>
+              <span><span class="ko">Kindle · POD</span><span class="en">Kindle · POD</span></span>
             </p>
             <div class="book__links">
-              <a class="link-pill" href="https://product.kyobobook.co.kr/detail/S000222180291" target="_blank" rel="noopener">
-                <span class="ko">교보문고에서 보기</span><span class="en">Kyobo Book Centre</span>
-                <span class="arrow" aria-hidden="true">↗</span>
-              </a>
+              <a class="link-pill link-pill--buy" href="https://www.amazon.com/dp/B0HXGB6GP2" target="_blank" rel="noopener"><span class="ko">영문판 Kindle</span><span class="en">English Kindle</span> <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="link-pill" href="https://www.amazon.co.jp/dp/B0HXG6Z1TN" target="_blank" rel="noopener"><span class="ko">일본어판 Kindle</span><span class="en">日本語 Kindle</span> <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="link-pill" href="https://product.kyobobook.co.kr/detail/S000222180291" target="_blank" rel="noopener"><span class="ko">국문판 교보문고</span><span class="en">Korean edition · Kyobo</span> <span class="arrow" aria-hidden="true">↗</span></a>
               <a class="link-pill link-pill--more" href="books/pickle/"><span class="ko">이 책 자세히</span><span class="en">Book page</span> <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -783,8 +1028,8 @@
             <span class="en"><strong>Jay Lee</strong> is a logistics scholar and novelist. He holds a Ph.D. in logistics and teaches logistics as an adjunct professor at a national university, and has advised on logistics for public bodies including the Korea Expressway Corporation and the Jeju Research Institute.</span>
           </p>
           <p>
-            <span class="ko">화물이 실제로 움직이는 방식을 오래 들여다본 사람으로서, 물류의 5,000년을 추적한 『욕망의 경로』를 썼고 같은 시선을 소설로 옮겼습니다. 장편 SF 『2밀리미터의 심연』과 36계 해설 『삼십육계』는 영문판으로 Amazon KDP에 올렸습니다.</span>
-            <span class="en">Having spent years watching how goods actually move, he wrote <em>The Path of Desire</em>, a five-thousand-year history of logistics, and carried that same eye into fiction. <em>2 Millimeters of the Abyss</em> and <em>The Thirty-Six Stratagems</em> are both published in English on Amazon KDP.</span>
+            <span class="ko">화물이 실제로 움직이는 방식을 오래 들여다본 사람으로서, 물류의 5,000년을 추적한 『욕망의 경로』를 썼고 같은 시선을 소설로 옮겼습니다. 『The Path of Desire』, 『The Thirty-Six Stratagems』, 『2 Millimeters of the Abyss』와 『How to Talk to Pickle』 영문·일본어판을 Amazon KDP로 출간했습니다.</span>
+            <span class="en">Having spent years watching how goods actually move, he wrote <em>The Path of Desire</em>, a five-thousand-year history of logistics, and carried that same eye into fiction. <em>The Path of Desire</em>, <em>The Thirty-Six Stratagems</em>, <em>2 Millimeters of the Abyss</em> and the English and Japanese editions of <em>How to Talk to Pickle</em> are published on Amazon KDP.</span>
           </p>
           <p>
             <span class="ko">네이버웹소설에 로맨스 두 편을 연재하고, 유튜브 『100초극장』과 티스토리 『물류 오디세이』에서 같은 이야기를 영상과 글로 이어가고 있습니다.</span>
@@ -828,7 +1073,7 @@
             </div>
             <div class="factbox__row">
               <dt><span class="ko">대표작</span><span class="en">Books</span></dt>
-              <dd><span class="ko">『삼십육계』 (2026, 아마존 영문판) · 『2밀리미터의 심연』 (2026, 아마존 영문판) · 『피클에게 말을 거는 법』 (2026) · 『욕망의 경로』 (준비 중)</span><span class="en"><em>The Thirty-Six Stratagems</em> (2026) · <em>2 Millimeters of the Abyss</em> (2026) · <em>How to Talk to Pickle</em> (Korean, 2026) · <em>The Path of Desire</em> (in preparation)</span></dd>
+              <dd><span class="ko">『The Path of Desire』 (2026, 아마존 영문판) · 『삼십육계』 (2026) · 『2밀리미터의 심연』 (2026) · 『피클에게 말을 거는 법』 (2026, 교보 POD · 영문·일본어판 Amazon)</span><span class="en"><em>The Path of Desire</em> (2026) · <em>The Thirty-Six Stratagems</em> (2026) · <em>2 Millimeters of the Abyss</em> (2026) · <em>How to Talk to Pickle</em> (Korean POD; English &amp; Japanese on Amazon)</span></dd>
             </div>
             <div class="factbox__row">
               <dt><span class="ko">연재</span><span class="en">Serials</span></dt>
@@ -889,8 +1134,12 @@
               <span class="timeline__text"><span class="ko">『삼십육계』 역사 사료 도판 38점 수록 개정판 — Kindle 반영, 페이퍼백 개정판 심사 중 · 영문 블로그 『Logistics Odyssey』 1-4화 공개 · Substack 영문 에세이 「Why an AI Would Ration Human Emotion to 40% to Save Us from Extinction」 공개</span><span class="en">Revised edition of <em>The Thirty-Six Stratagems</em> with 38 historical plates — live on Kindle, revised paperback in review · <em>Logistics Odyssey</em> 1-4 published · Substack essay “Why an AI Would Ration Human Emotion to 40% to Save Us from Extinction” published</span></span>
             </li>
             <li>
+              <span class="timeline__date">2026.12.23</span>
+              <span class="timeline__text"><span class="ko">『The Path of Desire』(욕망의 경로 영문판) · 『How to Talk to Pickle』 영문·일본어판 — Amazon KDP · Kindle · Paperback 출간</span><span class="en"><em>The Path of Desire</em> · <em>How to Talk to Pickle</em> (English &amp; Japanese) — Amazon KDP · Kindle · Paperback</span></span>
+            </li>
+            <li>
               <span class="timeline__date"><span class="ko">준비 중</span><span class="en">In preparation</span></span>
-              <span class="timeline__text"><span class="ko">『욕망의 경로』 — 국문 원고 완성, 영문판 번역 진행</span><span class="en"><em>The Path of Desire: A 5,000-Year History of Logistics</em> — Korean manuscript complete, English edition in translation</span></span>
+              <span class="timeline__text"><span class="ko">『욕망의 경로』 국문판 — 원고 완성, 출간 준비 중</span><span class="en"><em>The Path of Desire</em>, Korean edition — manuscript complete, in preparation</span></span>
             </li>
           </ol>
         </div>
@@ -909,11 +1158,11 @@
           <div class="faq">
             <details>
               <summary><span class="ko">Jay Lee는 어떤 작가인가요?</span><span class="en">Who is Jay Lee?</span></summary>
-              <p><span class="ko">물류학 박사이자 소설가입니다. 물류의 5,000년사를 다룬 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』을 썼고, 2026년 12월 영문판 두 종을 아마존 KDP로, 교보문고 POD로 『피클에게 말을 거는 법』을 냈습니다.</span><span class="en">A logistics scholar and novelist. He wrote <em>The Path of Desire</em> (a five-thousand-year history of logistics), <em>The Thirty-Six Stratagems</em> and the science fiction novel <em>2 Millimeters of the Abyss</em>; in December 2026 he published the two English titles on Amazon KDP and <em>How to Talk to Pickle</em> in Korean through Kyobo Book Centre POD.</span></p>
+              <p><span class="ko">물류학 박사이자 소설가입니다. 물류의 5,000년사를 다룬 『욕망의 경로』, 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』을 썼고, 2026년 12월 영문판 네 종(<em>The Path of Desire</em>, <em>The Thirty-Six Stratagems</em>, <em>2 Millimeters of the Abyss</em>, <em>How to Talk to Pickle</em>)과 일본어판 한 종을 아마존 KDP로, 교보문고 POD로 『피클에게 말을 거는 법』을 냈습니다.</span><span class="en">A logistics scholar and novelist. He wrote <em>The Path of Desire</em> (a five-thousand-year history of logistics), <em>The Thirty-Six Stratagems</em> and the science fiction novel <em>2 Millimeters of the Abyss</em>; in December 2026 he published four English titles on Amazon KDP — <em>The Path of Desire</em>, <em>The Thirty-Six Stratagems</em>, <em>2 Millimeters of the Abyss</em> and <em>How to Talk to Pickle</em> — and its Japanese edition, <em>Pickleに話しかける方法</em>, as well as <em>How to Talk to Pickle</em> in Korean through Kyobo Book Centre POD.</span></p>
             </details>
             <details>
               <summary><span class="ko">『욕망의 경로』는 어떤 책이고 언제 볼 수 있나요?</span><span class="en">What is <em>The Path of Desire</em>, and when is it out?</span></summary>
-              <p><span class="ko">물류의 5,000년을 추적한 교양서입니다. 국문 원고는 완성되어 출간을 준비하고 있고, 영문판 <em>The Path of Desire: A 5,000-Year History of Logistics</em>도 함께 번역하고 있습니다. 출간 소식은 <a href="https://authorjaylee.substack.com" target="_blank" rel="noopener">Substack</a>에서 가장 먼저 전합니다.</span><span class="en">A nonfiction book tracing five thousand years of logistics. The Korean manuscript is complete and seeking a publisher, and the English edition, <em>The Path of Desire: A 5,000-Year History of Logistics</em>, is in translation. Publication news goes out first on <a href="https://authorjaylee.substack.com" target="_blank" rel="noopener">Substack</a>.</span></p>
+              <p><span class="ko">물류의 5,000년을 추적한 교양서입니다. 영문판 <em>The Path of Desire: From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price</em>가 2026년 12월 23일 Amazon KDP로 출간되었습니다(Kindle $9.99 · 페이퍼백 448쪽 $29.99). 국문판은 출간을 준비하고 있습니다. 출간 소식은 <a href="https://authorjaylee.substack.com" target="_blank" rel="noopener">Substack</a>에서 가장 먼저 전합니다.</span><span class="en">A nonfiction book tracing five thousand years of logistics. The English edition, <em>The Path of Desire: From a Single Peppercorn to Amazon’s Robots: Who Moved the Goods, and Who Paid the Price</em>, was published on Amazon KDP on 23 December 2026 (Kindle $9.99 · Paperback, 448 pp., $29.99). The Korean edition is in preparation. News goes out first on <a href="https://authorjaylee.substack.com" target="_blank" rel="noopener">Substack</a>.</span></p>
             </details>
             <details>
               <summary><span class="ko">『2밀리미터의 심연』은 어떤 책인가요?</span><span class="en">What is <em>2 Millimeters of the Abyss</em>?</span></summary>
@@ -925,7 +1174,7 @@
             </details>
             <details>
               <summary><span class="ko">『피클에게 말을 거는 법』은 어디에서 살 수 있나요?</span><span class="en">Where can I buy <em>How to Talk to Pickle</em>?</span></summary>
-              <p><span class="ko">교보문고 POD로만 유통합니다. 146쪽, 13,800원, 2026년 12월 18일 발행이며 ISBN은 978-89-24-29443-9입니다.</span><span class="en">Through Kyobo Book Centre POD only: 146 pages, ₩13,800, published 18 December 2026, ISBN 978-89-24-29443-9 (Korean).</span></p>
+              <p><span class="ko">국문판은 교보문고 POD로 유통합니다(146쪽, 13,800원, 2026년 12월 18일 발행, ISBN 978-89-24-29443-9). 영문판 <em>How to Talk to Pickle: A Pickle Guide for First-Time Users</em>와 일본어판 <em>Pickleに話しかける方法</em>은 Amazon KDP Kindle로 출간되었습니다(English $4.99 · 日本語 ¥750).</span><span class="en">The Korean edition is available through Kyobo Book Centre POD (146 pages, ₩13,800, published 18 December 2026, ISBN 978-89-24-29443-9). The English edition, <em>How to Talk to Pickle: A Pickle Guide for First-Time Users</em>, and the Japanese edition, <em>Pickleに話しかける方法</em>, are on Amazon KDP Kindle ($4.99 and ¥750).</span></p>
             </details>
             <details>
               <summary><span class="ko">강연·인터뷰·원고·번역 문의는 어디로 하나요?</span><span class="en">Where do I send interview, talk, writing or translation enquiries?</span></summary>
@@ -1049,6 +1298,6 @@
   });
 })();
 </script>
-<script src="main.js?v=7" defer></script>
+<script src="main.js?v=8" defer></script>
 </body>
 </html>
