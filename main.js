@@ -31,6 +31,12 @@
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute('aria-pressed', buttons[i].getAttribute('data-set-lang') === lang ? 'true' : 'false');
     }
+    // The embedded 3D story-universe map follows the page language.
+    var frame = document.getElementById('universe-frame');
+    if (frame) {
+      var want = 'graph/?lang=' + lang;
+      if (frame.getAttribute('src') !== want) frame.setAttribute('src', want);
+    }
     if (remember !== false) {
       try { localStorage.setItem('jl-lang', lang); } catch (e) {}
     }
