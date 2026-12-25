@@ -1,4 +1,4 @@
-/* Jay Lee — author site
+ /* Jay Lee — author site
    language switching, header state, scroll reveal */
 (function () {
   'use strict';
