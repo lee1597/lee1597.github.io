@@ -14,9 +14,12 @@ jobs:
         run: |
           python3 - <<'PY'
           import re, urllib.request, zipfile, io, hashlib
-          page = urllib.request.urlopen("https://tmpfiles.org/wTACPi3EGlaT/site-update-2026-12-25.zip", timeout=60).read().decode("utf-8", "ignore")
+          UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+          def get(url, t=90):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t).read()
+          page = get("https://tmpfiles.org/wTACPi3EGlaT/site-update-2026-12-25.zip").decode("utf-8", "ignore")
           link = re.search(r'https://tmpfiles\.org/dl/[^"]+site-update-2026-12-25\.zip', page).group(0)
-          data = urllib.request.urlopen(link, timeout=120).read()
+          data = get(link, 180)
           print("bytes", len(data), hashlib.sha256(data).hexdigest())
           assert hashlib.sha256(data).hexdigest() == "10dc508faee2bc080f850a283b52f3c3bb07ad40c8edf2b948c73050637cf3d0"
           zipfile.ZipFile(io.BytesIO(data)).extractall(".")
@@ -28,3 +31,4 @@ jobs:
           git add -A
           git commit -m "Site: remove Naver web novel content; surface Google Blogger links"
           git push
+
