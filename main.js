@@ -1,4 +1,4 @@
- /* Jay Lee — author site
+/* Jay Lee — author site
    language switching, header state, scroll reveal */
 (function () {
   'use strict';
@@ -11,7 +11,7 @@
     en: root.getAttribute('data-title-en') || 'Jay Lee — Author & Novelist'
   };
   var DESCS = {
-    ko: root.getAttribute('data-desc-ko') || 'Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』(The Path of Desire), 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 『피클에게 말을 거는 법』의 영문·일본어판과 웹소설·에세이·영상 채널을 한곳에 모았습니다.',
+    ko: root.getAttribute('data-desc-ko') || 'Jay Lee의 공식 홈페이지. 물류 5,000년사 『욕망의 경로』(The Path of Desire), 36계 해설 『삼십육계』, 장편 SF 『2밀리미터의 심연』, 『피클에게 말을 거는 법』의 영문·일본어판과 에세이·영상 채널을 한곳에 모았습니다.',
     en: root.getAttribute('data-desc-en') || 'The official site of Jay Lee — author and novelist. Books, essays and serials: The Path of Desire, The Thirty-Six Stratagems, 2 Millimeters of the Abyss and How to Talk to Pickle.'
   };
 
