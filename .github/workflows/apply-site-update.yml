@@ -1,0 +1,32 @@
+name: apply-site-update
+on:
+  push:
+    paths:
+      - .github/workflows/apply-site-update.yml
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply site files
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, zipfile, io, hashlib
+          UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+          def get(url, t=90):
+              return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=t).read()
+          page = get("https://tmpfiles.org/woAbNyg7aEGO/site-update-2026-12-26-trailers.zip").decode("utf-8", "ignore")
+          link = re.search(r'https://tmpfiles\.org/dl/[^"]+site-update-2026-12-26-trailers\.zip', page).group(0)
+          data = get(link, 180)
+          print("bytes", len(data), hashlib.sha256(data).hexdigest())
+          assert hashlib.sha256(data).hexdigest() == "e7b85adeaefbeb64e85cd3e889f622b64be2d4eac165c0134f0649917acf6b98"
+          zipfile.ZipFile(io.BytesIO(data)).extractall(".")
+          PY
+          git rm -q .github/workflows/apply-site-update.yml
+          git config user.name "Jay Lee"
+          git config user.email "authorjaylee@gmail.com"
+          git add -A
+          git commit -m "Site: restore book trailer links for 2mm, 36 Stratagems and Path of Desire"
+          git push
