@@ -926,32 +926,3 @@ a.row:hover{background:rgba(196,163,95,.07);padding-left:12px}
   .book__cover{width:138px}
   .scard{grid-template-columns:82px 1fr;gap:14px}
 }
-
-/* ============================================================
-   Verified Debut badge — 첫선(Cheotseon) AI 등단전  (2026-12-30)
-   Official badge snippet: https://cheotseon.com/expo/cert/CS-R1-E1382
-   ============================================================ */
-.debut-badge{
-  display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px 16px;
-  margin-top:clamp(20px,2.6vw,28px);padding:10px 16px 10px 12px;
-  border:1px solid rgba(22,6,181,.18);border-radius:2px;
-  background:rgba(22,6,181,.035);max-width:100%
-}
-.debut-badge > a{display:block;flex:none;line-height:0}
-.debut-badge img{display:block;height:48px;width:auto;max-width:100%}
-.debut-badge__cap{
-  font-size:11px;letter-spacing:.1em;line-height:1.55;font-weight:500;color:var(--gold-deep)
-}
-.debut-badge__cap [lang="ko"]{word-break:keep-all}
-.debut-badge__cap a{color:var(--ink);border-bottom:1px solid var(--gold)}
-.debut-cards{display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,24px);margin-top:clamp(20px,2.6vw,28px)}
-.debut-cards figure{margin:0;flex:1 1 280px;max-width:420px}
-.debut-cards img{width:100%;border:1px solid var(--hair);border-radius:2px;background:#fff;box-shadow:0 12px 24px rgba(15,23,42,.12)}
-.debut-cards figcaption{margin-top:10px;font-size:12.5px;line-height:1.55;color:var(--mute)}
-.debut-cards figcaption b{display:block;font-weight:500;color:var(--ink);font-size:13.5px}
-.debut-cards figcaption a{display:inline-block;margin-top:4px;color:var(--ink);border-bottom:1px solid var(--gold);font-size:12px;letter-spacing:.04em}
-@media (max-width:760px){
-  .debut-badge{padding:10px 12px}
-  .debut-badge img{height:40px}
-  .debut-badge__cap{font-size:10.5px;letter-spacing:.06em}
-}
